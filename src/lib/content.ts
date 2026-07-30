@@ -4,6 +4,7 @@ export const CATEGORY_TAGLINES: Record<string, string> = {
   funny: 'make them laugh',
   nerd: 'for the nerds',
   mateo: 'only mateo knows',
+  meijin: 'master-level approval',
   chaotic: 'expect the unexpected',
   wholesome: 'spread the love',
   sarcastic: 'say it with sarcasm',
