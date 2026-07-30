@@ -2338,5 +2338,23 @@
     "tags": ["mateo", "golombian", "no-context", "classic-mateo"],
     "created_at": "2026-04-06",
     "rarity": "legendary"
+  },
+  {
+    "id": 261,
+    "meaning": "Looks Gayjin to Mateo",
+    "category": "mateo",
+    "description": "Foreign and fabulous. Mateo stamped it before anyone could ask questions.",
+    "tags": ["mateo", "humor", "classic-mateo"],
+    "created_at": "2026-07-30",
+    "rarity": "epic"
+  },
+  {
+    "id": 262,
+    "meaning": "Looks Good to Meijin",
+    "category": "meijin",
+    "description": "A meijin is a true master. When the master approves, the review is over.",
+    "tags": ["meijin", "master", "approval"],
+    "created_at": "2026-07-30",
+    "rarity": "legendary"
   }
 ]
