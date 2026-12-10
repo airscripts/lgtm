@@ -90,7 +90,7 @@ GitHub Actions runs on every push and pull request to `main`:
 5. `pnpm build`
 6. `pnpm test`
 
-See `.github/workflows/ci.yml`.
+See `.github/workflows/main.yml`.
 
 ---
 

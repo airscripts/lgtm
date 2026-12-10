@@ -32,6 +32,12 @@ jobs:
     name: Deploy
     needs: [build, test]
     if: github.event_name == 'push'
+
+    # Two quick pushes must publish in order, so a running deploy is never cancelled.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
