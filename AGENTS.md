@@ -11,6 +11,7 @@ lgtm/
   data/
     lgtm.json                 # canonical content source
   public/
+    _headers                  # security headers served by Cloudflare Pages
     favicon.svg
     og-image.png
   src/
@@ -46,7 +47,6 @@ lgtm/
   eslint.config.mjs
   package.json
   tsconfig.json
-  vercel.json
   vitest.config.ts
 ```
 
@@ -196,7 +196,6 @@ const entries = getAllEntries();
 
 ```javascript
 import react from '@astrojs/react';
-import vercel from '@astrojs/vercel';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 ```
@@ -523,7 +522,7 @@ export function makeEntry(overrides: Partial<LGTMEntry> = {}): LGTMEntry {
 - Use ESLint for linting. Config lives in `eslint.config.mjs`.
 - Use Astro strict TypeScript config through `tsconfig.json`.
 - Use Vitest for tests through `vitest.config.ts`.
-- Use Astro plus `@astrojs/react` for React islands, `@tailwindcss/vite` for Tailwind integration, and `@astrojs/vercel` for static deployment.
+- Use Astro plus `@astrojs/react` for React islands, and `@tailwindcss/vite` for Tailwind integration; the static build deploys to Cloudflare Pages without an adapter.
 - Keep workflow updates in `.github/workflows/build.yml`, `.github/workflows/test.yml`, and `.github/workflows/verify.yml` when commands change.
 
 ### JavaScript Config
