@@ -26,7 +26,6 @@ jobs:
           name: site
           path: dist
 
-      # Pushes to main go live; any other branch gets its own preview address.
       - name: Publish
         uses: cloudflare/wrangler-action@v4
 
@@ -34,4 +33,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           gitHubToken: ${{ github.token }}
-          command: pages deploy dist --project-name=lgtm --branch=${{ github.head_ref || github.ref_name }}
+          command: pages deploy dist --project-name=lgtm --branch=main
