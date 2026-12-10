@@ -90,13 +90,13 @@ GitHub Actions runs on every push and pull request to `main`:
 5. `pnpm build`
 6. `pnpm test`
 
-See `.github/workflows/ci.yml`.
+See `.github/workflows/main.yml`.
 
 ---
 
 ## Deployment
 
-Deployed as a static site on Cloudflare Pages. The Deploy workflow publishes every push to `main`, and each pull request from this repository gets a preview address. Security headers live in `public/_headers`. No server functions are used.
+Deployed as a static site on Cloudflare Pages. The Deploy workflow publishes every push to `main`; pull requests are built and tested but not deployed. Security headers live in `public/_headers`. No server functions are used.
 
 To deploy your own fork, create a Cloudflare Pages project named `lgtm` and add `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
 

@@ -27,11 +27,17 @@ jobs:
     needs: build
     uses: ./.github/workflows/test.yml
 
-  # Forks get no secrets, so only branches of this repository publish.
+  # Only main is published; pull requests are checked but get no preview deployment.
   deploy:
     name: Deploy
     needs: [build, test]
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'push'
+
+    # Two quick pushes must publish in order, so a running deploy is never cancelled.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+
     uses: ./.github/workflows/deploy.yml
     secrets: inherit
 
