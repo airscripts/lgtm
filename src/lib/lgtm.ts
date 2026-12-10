@@ -35,6 +35,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   nerd: 'Nerd',
   mateo: 'Mateo',
   meijin: 'Meijin',
+  beelzebub: 'Beelzebub',
   existential: 'Existential',
   corporate: 'Corporate',
   chaotic: 'Chaotic',
