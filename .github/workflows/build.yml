@@ -27,3 +27,12 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      # The deploy job publishes exactly what was built and tested here.
+      - name: Upload
+        uses: actions/upload-artifact@v4
+
+        with:
+          name: site
+          path: dist
+          retention-days: 7
