@@ -2356,5 +2356,122 @@
     "tags": ["meijin", "master", "approval"],
     "created_at": "2026-07-30",
     "rarity": "legendary"
+  },
+  {
+    "id": 263,
+    "meaning": "Looks Gay To Mario",
+    "category": "beelzebub",
+    "description": "Mario stared into the diff and the diff stared back. Verdict: fabulous, ship it.",
+    "tags": ["mario", "humor", "classic-beelzebub"],
+    "created_at": "2026-12-10",
+    "rarity": "legendary"
+  },
+  {
+    "id": 264,
+    "meaning": "Looks Gabriele To Mario",
+    "category": "beelzebub",
+    "description": "Mario can no longer tell this code apart from Gabriele. Both are loud, both ship on Fridays.",
+    "tags": ["mario", "gabriele", "humor"],
+    "created_at": "2026-12-10",
+    "rarity": "epic"
+  },
+  {
+    "id": 265,
+    "meaning": "Looks Giovanni To Mario",
+    "category": "beelzebub",
+    "description": "Something about it reminds Mario of Giovanni. Nobody asked why. Nobody dared.",
+    "tags": ["mario", "giovanni", "mystery"],
+    "created_at": "2026-12-10",
+    "rarity": "rare"
+  },
+  {
+    "id": 266,
+    "meaning": "Looks Gabriele To Me",
+    "category": "beelzebub",
+    "description": "If it looks like Gabriele, it merges like Gabriele: confidently and without tests.",
+    "tags": ["gabriele", "confidence", "testing"],
+    "created_at": "2026-12-10",
+    "rarity": "epic"
+  },
+  {
+    "id": 267,
+    "meaning": "Looks Giovanni To Me",
+    "category": "beelzebub",
+    "description": "Ambitious, a little chaotic, already on main. Classic Giovanni.",
+    "tags": ["giovanni", "chaos", "vibes"],
+    "created_at": "2026-12-10",
+    "rarity": "common"
+  },
+  {
+    "id": 268,
+    "meaning": "Looks Gay To Gabriele",
+    "category": "beelzebub",
+    "description": "Gabriele gave it one look and a slow nod. Fabulous was implied.",
+    "tags": ["gabriele", "humor", "approval"],
+    "created_at": "2026-12-10",
+    "rarity": "rare"
+  },
+  {
+    "id": 269,
+    "meaning": "Looks Gay To Giovanni",
+    "category": "beelzebub",
+    "description": "Giovanni approved it so fast he forgot to close his other forty tabs.",
+    "tags": ["giovanni", "humor", "speed"],
+    "created_at": "2026-12-10",
+    "rarity": "rare"
+  },
+  {
+    "id": 270,
+    "meaning": "Looks Good To Mario",
+    "category": "beelzebub",
+    "description": "The plain old approval. Mario was too tired for anything fancier.",
+    "tags": ["mario", "classic", "approval"],
+    "created_at": "2026-12-10",
+    "rarity": "common"
+  },
+  {
+    "id": 271,
+    "meaning": "Looks Gehenna To Mario",
+    "category": "beelzebub",
+    "description": "Mario reviewed it from the seventh circle. Hot, cursed, approved.",
+    "tags": ["mario", "hell", "cursed"],
+    "created_at": "2026-12-10",
+    "rarity": "epic"
+  },
+  {
+    "id": 272,
+    "meaning": "Lucifer Greenlit This, Mario",
+    "category": "beelzebub",
+    "description": "Mario asked for a second reviewer. Lucifer volunteered.",
+    "tags": ["mario", "hell", "second-opinion"],
+    "created_at": "2026-12-10",
+    "rarity": "rare"
+  },
+  {
+    "id": 273,
+    "meaning": "Looks Good To Mephisto",
+    "category": "beelzebub",
+    "description": "The devil read the fine print and signed anyway. The contract is binding.",
+    "tags": ["hell", "contract", "legendary"],
+    "created_at": "2026-12-10",
+    "rarity": "legendary"
+  },
+  {
+    "id": 274,
+    "meaning": "Lord Of The Flies Approves, Mario",
+    "category": "beelzebub",
+    "description": "Beelzebub himself buzzed in. The flies are circling the merge button.",
+    "tags": ["beelzebub", "hell", "approval"],
+    "created_at": "2026-12-10",
+    "rarity": "epic"
+  },
+  {
+    "id": 275,
+    "meaning": "Looks Gnarly To Mario",
+    "category": "beelzebub",
+    "description": "Mario winced, scrolled, winced again, and approved. Character building.",
+    "tags": ["mario", "pain", "honesty"],
+    "created_at": "2026-12-10",
+    "rarity": "common"
   }
 ]
