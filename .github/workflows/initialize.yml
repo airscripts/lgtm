@@ -3,6 +3,9 @@ name: Initialize
 on:
   workflow_call:
 
+permissions:
+  contents: read
+
 jobs:
   pipeline:
     name: Pipeline
@@ -10,4 +13,7 @@ jobs:
 
     steps:
       - name: Run
-        run: echo "run ${{ github.run_id }}"
+        run: echo "run ${RUN_ID}"
+
+        env:
+          RUN_ID: ${{ github.run_id }}

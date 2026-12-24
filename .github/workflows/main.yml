@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   initialize:
     name: Initialize
@@ -39,7 +42,10 @@ jobs:
       cancel-in-progress: false
 
     uses: ./.github/workflows/deploy.yml
-    secrets: inherit
+
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
     # A called workflow cannot raise what its caller grants, and the repository default is
     # read-only; the deployment status on each commit needs write.
