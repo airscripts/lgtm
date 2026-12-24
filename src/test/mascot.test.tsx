@@ -1,5 +1,6 @@
 import type { Rarity } from '@/lib/lgtm';
 import { pickLine } from '@/lib/mascot-lines';
+import { SETTINGS_KEY, DEFAULT_SETTINGS, saveSettings } from '@/lib/settings';
 import userEvent from '@testing-library/user-event';
 import { describe, test, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, within, fireEvent, act } from '@testing-library/react';
@@ -46,7 +47,7 @@ describe('mascot component', () => {
     vi.unstubAllGlobals();
   });
 
-  async function renderMascot(props: { rarity?: Rarity; isIndex?: boolean } = {}) {
+  async function renderMascot(props: { rarity?: Rarity; isIndex?: boolean; isNotFound?: boolean } = {}) {
     const { Mascot } = await import('@/components/mascot');
     return render(<Mascot {...props} />);
   }
@@ -154,6 +155,42 @@ describe('mascot component', () => {
     });
 
     expect(pickLine).toHaveBeenCalledWith('legendary', expect.anything());
+  });
+
+  test('should call pickLine with 404 context on the not found page', async () => {
+    await renderMascot({ isNotFound: true });
+
+    await act(async () => {
+      vi.advanceTimersByTime(3500);
+    });
+
+    expect(pickLine).toHaveBeenCalledWith('404', expect.anything());
+  });
+
+  test('should render nothing and start no timers when disabled in settings', async () => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ mascot: false }));
+
+    await renderMascot({ isIndex: true });
+
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  test('should stop every timer when disabled while running', async () => {
+    await renderMascot({ isIndex: true });
+
+    await act(async () => {
+      vi.advanceTimersByTime(1000);
+    });
+
+    expect(vi.getTimerCount()).toBeGreaterThan(0);
+
+    await act(async () => {
+      saveSettings({ ...DEFAULT_SETTINGS, mascot: false });
+    });
+
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   test('should show speech bubble after say is triggered via click', async () => {

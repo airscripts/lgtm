@@ -89,8 +89,8 @@ describe('context from path', () => {
     expect(contextFromPath('/404')).toBe('404');
   });
 
-  test("should map a path containing '404' to '404'", () => {
-    expect(contextFromPath('/error-404-page')).toBe('404');
+  test("should not map a path that merely contains '404' to '404'", () => {
+    expect(contextFromPath('/error-404-page')).toBe('idle');
   });
 
   test('should map an unknown path to idle', () => {
