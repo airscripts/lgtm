@@ -11,13 +11,14 @@
     "dev": "astro dev",
     "test": "vitest run",
     "build": "astro build",
+    "build:extension": "node extension/build.js",
     "test:watch": "vitest",
     "preview": "astro preview",
     "coverage": "vitest run --coverage",
-    "lint": "eslint src action",
-    "lint:fix": "eslint src action --fix",
-    "format": "prettier --write \"src/**/*.{ts,tsx,astro,css,json}\" \"action/*.js\" \"*.{mjs,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,astro,css,json}\" \"action/*.js\" \"*.{mjs,json}\""
+    "lint": "eslint src action extension",
+    "lint:fix": "eslint src action extension --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx,astro,css,json}\" \"action/*.js\" \"extension/*.js\" \"extension/src/*\" \"*.{mjs,json}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,astro,css,json}\" \"action/*.js\" \"extension/*.js\" \"extension/src/*\" \"*.{mjs,json}\""
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
