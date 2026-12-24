@@ -1,4 +1,5 @@
 ---
+import { rarityOdds } from '@/lib/odds';
 import { CountUp } from '@/components/count-up';
 import BaseLayout from '@/layouts/base-layout.astro';
 import CategoryBadge from '@/components/category-badge.astro';
@@ -18,15 +19,15 @@ const categories = getAllCategories().map((cat) => ({
   count: entries.filter((e) => e.category === cat).length,
 }));
 
+const odds = rarityOdds(entries);
+
 const RARITIES = (Object.keys(RARITY_WEIGHTS) as (keyof typeof RARITY_WEIGHTS)[]).map((key) => ({
   key,
   label: RARITY_LABELS[key],
   tagline: RARITY_TAGLINES[key],
-  weight: RARITY_WEIGHTS[key],
+  odds: odds[key],
   badgeClass: `badge-${key}`,
 }));
-
-const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
 ---
 
 <BaseLayout title="LGTM" description="Generate a random alternative meaning for LGTM to use in your next pull request.">
@@ -322,7 +323,7 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
               <span class="text-base font-bold tracking-[-0.01em]">{r.label}</span>
 
               <span class="text-[0.8125rem] font-bold opacity-70" style="font-family: var(--font-mono);">
-                {Math.round((r.weight / totalWeight) * 100)}%
+                {r.odds}%
               </span>
             </div>
 

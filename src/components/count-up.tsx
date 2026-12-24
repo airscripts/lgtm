@@ -15,7 +15,7 @@ function shouldStartAnimation(entries: IntersectionObserverEntry[], started: boo
 }
 
 export function CountUp({ to, duration = 1400, className }: CountUpProps) {
-  const [value, setValue] = useState(0);
+  const [animatedValue, setAnimatedValue] = useState<number | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -33,7 +33,7 @@ export function CountUp({ to, duration = 1400, className }: CountUpProps) {
           function tick(now: number) {
             const elapsed = now - start;
             const progress = Math.min(elapsed / duration, 1);
-            setValue(Math.round(easeOutCubic(progress) * to));
+            setAnimatedValue(Math.round(easeOutCubic(progress) * to));
             if (progress < 1) requestAnimationFrame(tick);
           }
 
@@ -49,7 +49,7 @@ export function CountUp({ to, duration = 1400, className }: CountUpProps) {
 
   return (
     <span ref={ref} className={className}>
-      {value}
+      {animatedValue ?? to}
     </span>
   );
 }
