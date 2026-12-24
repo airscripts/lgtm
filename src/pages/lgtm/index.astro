@@ -25,14 +25,19 @@ const totalEntries = getAllEntries().length;
     </h1>
 
     <p style="color: var(--color-text-muted);" class="text-[1.0625rem] leading-[1.7] m-0 mb-10 max-w-[480px]">
-      This LGTM entry doesn't exist — yet.<br />
-      We currently have <strong style="color: var(--color-text);">{totalEntries} meanings</strong> and we're always looking
-      for more. Think you have a good one? Contribute it!
+      This LGTM entry doesn't exist — yet.
+      <br />
+      We currently have <strong style="color: var(--color-text);">{totalEntries} meanings</strong> and we're always
+      looking for more. Think you have a good one? Contribute it!
     </p>
 
     <div class="flex flex-wrap justify-center gap-3 mb-10">
-      <a href="/random" class="btn btn-primary">Give me a random one</a>
-      <a href="/browse" class="btn btn-ghost">Browse all entries</a>
+      <a href="/random" class="btn btn-primary">
+        Give me a random one
+      </a>
+      <a href="/browse" class="btn btn-ghost">
+        Browse all entries
+      </a>
     </div>
 
     <p class="text-sm m-0" style="color: var(--color-text-faint);">
@@ -42,8 +47,10 @@ const totalEntries = getAllEntries().length;
         class="font-medium"
         rel="noopener noreferrer"
         href="https://github.com/airscripts/lgtm"
-        style="color: var(--color-accent);">Contribute on GitHub &rarr;</a
+        style="color: var(--color-accent);"
       >
+        Contribute on GitHub &rarr;
+      </a>
     </p>
   </div>
 </BaseLayout>

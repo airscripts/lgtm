@@ -95,28 +95,24 @@ const rarityBg: Record<string, string> = {
           {entry.meaning}
         </h1>
 
-        {
-          entry.description && (
-            <p class="text-[1.0625rem] leading-[1.7] m-0 mb-6 max-w-[55ch]" style="color: var(--color-text-muted);">
-              {entry.description}
-            </p>
-          )
-        }
+        {entry.description && (
+          <p class="text-[1.0625rem] leading-[1.7] m-0 mb-6 max-w-[55ch]" style="color: var(--color-text-muted);">
+            {entry.description}
+          </p>
+        )}
 
-        {
-          hasTags(entry) && (
-            <div class="flex flex-wrap gap-[0.4rem] mb-8">
-              {entry.tags?.map((tag) => (
-                <span
-                  class="text-[0.8125rem] py-[0.25em] px-[0.6em] rounded-md border"
-                  style="font-family: var(--font-mono); color: var(--color-text-faint); background: color-mix(in srgb, var(--color-surface) 60%, transparent); border-color: var(--color-border);"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )
-        }
+        {hasTags(entry) && (
+          <div class="flex flex-wrap gap-[0.4rem] mb-8">
+            {entry.tags?.map((tag) => (
+              <span
+                class="text-[0.8125rem] py-[0.25em] px-[0.6em] rounded-md border"
+                style="font-family: var(--font-mono); color: var(--color-text-faint); background: color-mix(in srgb, var(--color-surface) 60%, transparent); border-color: var(--color-border);"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div class="border-t pt-6" style="border-color: var(--color-border);">
           <p
@@ -140,73 +136,69 @@ const rarityBg: Record<string, string> = {
       </div>
 
       <nav class="grid grid-cols-2 gap-3 animate-up-delay-1">
-        {
-          prevEntry ? (
-            <a
-              href={`/lgtm/${prevEntry.id}`}
-              style="background: color-mix(in srgb, var(--color-surface) 70%, transparent); border-color: var(--color-border);"
-              class="flex items-center gap-3 py-[0.875rem] px-4 rounded-xl border no-underline transition-[border-color,transform,background,box-shadow] duration-150 min-w-0 overflow-hidden"
-              onmouseout="this.style.borderColor='var(--color-border)';this.style.background='color-mix(in srgb, var(--color-surface) 70%, transparent)';this.style.transform='';this.style.boxShadow='';"
-              onmouseover="this.style.borderColor='var(--color-accent)';this.style.background='color-mix(in srgb, var(--color-surface) 90%, transparent)';this.style.transform='translateY(-1px)';this.style.boxShadow='0 2px 12px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
-            >
-              <span class="text-lg flex-shrink-0" style="color: var(--color-text-faint);">
-                &larr;
+        {prevEntry ? (
+          <a
+            href={`/lgtm/${prevEntry.id}`}
+            style="background: color-mix(in srgb, var(--color-surface) 70%, transparent); border-color: var(--color-border);"
+            class="flex items-center gap-3 py-[0.875rem] px-4 rounded-xl border no-underline transition-[border-color,transform,background,box-shadow] duration-150 min-w-0 overflow-hidden"
+            onmouseout="this.style.borderColor='var(--color-border)';this.style.background='color-mix(in srgb, var(--color-surface) 70%, transparent)';this.style.transform='';this.style.boxShadow='';"
+            onmouseover="this.style.borderColor='var(--color-accent)';this.style.background='color-mix(in srgb, var(--color-surface) 90%, transparent)';this.style.transform='translateY(-1px)';this.style.boxShadow='0 2px 12px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
+          >
+            <span class="text-lg flex-shrink-0" style="color: var(--color-text-faint);">
+              &larr;
+            </span>
+
+            <span class="flex flex-col gap-[0.125rem] min-w-0 overflow-hidden">
+              <span
+                style="color: var(--color-text-faint);"
+                class="text-[0.6875rem] font-semibold uppercase tracking-[0.08em]"
+              >
+                Previous
               </span>
 
-              <span class="flex flex-col gap-[0.125rem] min-w-0 overflow-hidden">
-                <span
-                  style="color: var(--color-text-faint);"
-                  class="text-[0.6875rem] font-semibold uppercase tracking-[0.08em]"
-                >
-                  Previous
-                </span>
-
-                <span
-                  style="color: var(--color-text);"
-                  class="text-[0.875rem] font-semibold overflow-hidden text-ellipsis whitespace-nowrap"
-                >
-                  #{prevEntry.id}
-                </span>
+              <span
+                style="color: var(--color-text);"
+                class="text-[0.875rem] font-semibold overflow-hidden text-ellipsis whitespace-nowrap"
+              >
+                #{prevEntry.id}
               </span>
-            </a>
-          ) : (
-            <div />
-          )
-        }
+            </span>
+          </a>
+        ) : (
+          <div />
+        )}
 
-        {
-          nextEntry ? (
-            <a
-              href={`/lgtm/${nextEntry.id}`}
-              style="background: color-mix(in srgb, var(--color-surface) 70%, transparent); border-color: var(--color-border);"
-              onmouseout="this.style.borderColor='var(--color-border)';this.style.background='color-mix(in srgb, var(--color-surface) 70%, transparent)';this.style.transform='';this.style.boxShadow='';"
-              class="flex items-center justify-end gap-3 py-[0.875rem] px-4 rounded-xl border no-underline transition-[border-color,transform,background,box-shadow] duration-150 min-w-0 overflow-hidden text-right"
-              onmouseover="this.style.borderColor='var(--color-accent)';this.style.background='color-mix(in srgb, var(--color-surface) 90%, transparent)';this.style.transform='translateY(-1px)';this.style.boxShadow='0 2px 12px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
-            >
-              <span class="flex flex-col gap-[0.125rem] items-end min-w-0 overflow-hidden">
-                <span
-                  style="color: var(--color-text-faint);"
-                  class="text-[0.6875rem] font-semibold uppercase tracking-[0.08em]"
-                >
-                  Next
-                </span>
-
-                <span
-                  style="color: var(--color-text);"
-                  class="text-[0.875rem] font-semibold overflow-hidden text-ellipsis whitespace-nowrap"
-                >
-                  #{nextEntry.id}
-                </span>
+        {nextEntry ? (
+          <a
+            href={`/lgtm/${nextEntry.id}`}
+            style="background: color-mix(in srgb, var(--color-surface) 70%, transparent); border-color: var(--color-border);"
+            onmouseout="this.style.borderColor='var(--color-border)';this.style.background='color-mix(in srgb, var(--color-surface) 70%, transparent)';this.style.transform='';this.style.boxShadow='';"
+            class="flex items-center justify-end gap-3 py-[0.875rem] px-4 rounded-xl border no-underline transition-[border-color,transform,background,box-shadow] duration-150 min-w-0 overflow-hidden text-right"
+            onmouseover="this.style.borderColor='var(--color-accent)';this.style.background='color-mix(in srgb, var(--color-surface) 90%, transparent)';this.style.transform='translateY(-1px)';this.style.boxShadow='0 2px 12px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
+          >
+            <span class="flex flex-col gap-[0.125rem] items-end min-w-0 overflow-hidden">
+              <span
+                style="color: var(--color-text-faint);"
+                class="text-[0.6875rem] font-semibold uppercase tracking-[0.08em]"
+              >
+                Next
               </span>
 
-              <span class="text-lg flex-shrink-0" style="color: var(--color-text-faint);">
-                &rarr;
+              <span
+                style="color: var(--color-text);"
+                class="text-[0.875rem] font-semibold overflow-hidden text-ellipsis whitespace-nowrap"
+              >
+                #{nextEntry.id}
               </span>
-            </a>
-          ) : (
-            <div />
-          )
-        }
+            </span>
+
+            <span class="text-lg flex-shrink-0" style="color: var(--color-text-faint);">
+              &rarr;
+            </span>
+          </a>
+        ) : (
+          <div />
+        )}
       </nav>
     </div>
   </div>

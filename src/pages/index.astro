@@ -37,16 +37,14 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
     <div class="container flex-1 flex items-center justify-center">
       <div class="text-center w-full py-16 pb-12">
         <div class="mb-10 animate-up">
-          <h1
-            class="text-[clamp(2.25rem,7vw,4rem)] font-extrabold tracking-[-0.03em] text-white m-0 mb-5 leading-[1.05]"
-          >
-            What does
+          <h1 class="text-[clamp(2.25rem,7vw,4rem)] font-extrabold tracking-[-0.03em] text-white m-0 mb-5 leading-[1.05]">
+            What does{' '}
             <span
               class="rounded-md px-[0.25em]"
               style="font-family: var(--font-mono); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.12);"
             >
-              LGTM</span
-            >
+              LGTM
+            </span>{' '}
             mean today?
           </h1>
           <p class="text-[clamp(1rem,2.5vw,1.2rem)] text-white/80 max-w-[540px] mx-auto leading-[1.65]">
@@ -96,7 +94,10 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
       style="animation: scroll-bounce 2s ease-in-out infinite;"
       class="flex flex-col items-center gap-[0.375rem] pb-8 text-white/50"
     >
-      <span class="text-[0.6875rem] tracking-[0.12em] uppercase" style="font-family: var(--font-mono);"> scroll </span>
+      <span class="text-[0.6875rem] tracking-[0.12em] uppercase" style="font-family: var(--font-mono);">
+        {' '}
+        scroll{' '}
+      </span>
 
       <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
         <path
@@ -104,7 +105,8 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
           stroke="currentColor"
           stroke-linecap="round"
           d="M8 3v10M3 9l5 5 5-5"
-          stroke-linejoin="round"></path>
+          stroke-linejoin="round"
+        ></path>
       </svg>
     </div>
   </div>
@@ -122,49 +124,47 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
         class="list-none m-0 mb-4 p-0 grid gap-4"
         style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));"
       >
-        {
-          [
-            {
-              n: '1',
-              heading: 'Click "Surprise Me!"',
-              text: 'Hit the button and let the rarity gods decide your fate.',
-            },
+        {[
+          {
+            n: '1',
+            heading: 'Click "Surprise Me!"',
+            text: 'Hit the button and let the rarity gods decide your fate.',
+          },
 
-            {
-              n: '2',
-              heading: 'See a random meaning',
-              text: 'Could be common, could be legendary. No two PRs are alike.',
-            },
+          {
+            n: '2',
+            heading: 'See a random meaning',
+            text: 'Could be common, could be legendary. No two PRs are alike.',
+          },
 
-            {
-              n: '3',
-              heading: 'Copy & paste into your PR',
-              text: "Drop it in as your review comment. Watch your team's reaction.",
-            },
-          ].map(({ n, heading, text }) => (
-            <li
-              class="flex items-start gap-4 p-5 rounded-xl border"
-              style="background: var(--color-surface-raised); border-color: var(--color-border);"
+          {
+            n: '3',
+            heading: 'Copy & paste into your PR',
+            text: "Drop it in as your review comment. Watch your team's reaction.",
+          },
+        ].map(({ n, heading, text }) => (
+          <li
+            class="flex items-start gap-4 p-5 rounded-xl border"
+            style="background: var(--color-surface-raised); border-color: var(--color-border);"
+          >
+            <span
+              style="background: var(--color-accent); font-family: var(--font-mono);"
+              class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-extrabold text-white"
             >
-              <span
-                style="background: var(--color-accent); font-family: var(--font-mono);"
-                class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-extrabold text-white"
-              >
-                {n}
-              </span>
+              {n}
+            </span>
 
-              <div class="flex flex-col gap-1">
-                <strong class="text-[0.9375rem] font-bold" style="color: var(--color-text);">
-                  {heading}
-                </strong>
+            <div class="flex flex-col gap-1">
+              <strong class="text-[0.9375rem] font-bold" style="color: var(--color-text);">
+                {heading}
+              </strong>
 
-                <p class="text-sm m-0 leading-[1.55]" style="color: var(--color-text-muted);">
-                  {text}
-                </p>
-              </div>
-            </li>
-          ))
-        }
+              <p class="text-sm m-0 leading-[1.55]" style="color: var(--color-text-muted);">
+                {text}
+              </p>
+            </div>
+          </li>
+        ))}
       </ol>
 
       <p class="text-[0.8125rem] m-0 italic" style="color: var(--color-text-faint);">
@@ -189,8 +189,10 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
           </dd>
         </div>
 
-        <div class="w-px h-10 flex-shrink-0 max-sm:hidden max-[900px]:hidden" style="background: var(--color-border);">
-        </div>
+        <div
+          class="w-px h-10 flex-shrink-0 max-sm:hidden max-[900px]:hidden"
+          style="background: var(--color-border);"
+        ></div>
 
         <div class="flex flex-col items-center gap-[0.10rem] px-10 max-sm:px-5">
           <dt style="color: var(--color-text-faint);" class="text-[0.75rem] font-semibold tracking-[0.06em] uppercase">
@@ -205,8 +207,10 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
           </dd>
         </div>
 
-        <div class="w-px h-10 flex-shrink-0 max-sm:hidden max-[900px]:hidden" style="background: var(--color-border);">
-        </div>
+        <div
+          class="w-px h-10 flex-shrink-0 max-sm:hidden max-[900px]:hidden"
+          style="background: var(--color-border);"
+        ></div>
 
         <div class="flex flex-col items-center gap-[0.10rem] px-10 max-sm:px-5">
           <dt style="color: var(--color-text-faint);" class="text-[0.75rem] font-semibold tracking-[0.06em] uppercase">
@@ -234,27 +238,25 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
       </h2>
 
       <div class="history-grid grid gap-4">
-        {
-          FACTS.map((fact, i) => (
-            <div
-              style="background: var(--color-surface); border-color: var(--color-border);"
-              onmouseout="this.style.borderColor='var(--color-border)';this.style.transform='';"
-              class={`${i >= 3 ? 'col-span-3' : 'col-span-2'} flex flex-col gap-3 rounded-xl border p-6 transition-[border-color,transform] duration-150`}
-              onmouseover="this.style.borderColor='color-mix(in srgb, var(--color-accent) 40%, var(--color-border))';this.style.transform='translateY(-1px)';"
+        {FACTS.map((fact, i) => (
+          <div
+            style="background: var(--color-surface); border-color: var(--color-border);"
+            onmouseout="this.style.borderColor='var(--color-border)';this.style.transform='';"
+            class={`${i >= 3 ? 'col-span-3' : 'col-span-2'} flex flex-col gap-3 rounded-xl border p-6 transition-[border-color,transform] duration-150`}
+            onmouseover="this.style.borderColor='color-mix(in srgb, var(--color-accent) 40%, var(--color-border))';this.style.transform='translateY(-1px)';"
+          >
+            <span
+              class="text-[0.8125rem] font-bold tracking-[0.06em]"
+              style="font-family: var(--font-mono); color: var(--color-accent);"
             >
-              <span
-                class="text-[0.8125rem] font-bold tracking-[0.06em]"
-                style="font-family: var(--font-mono); color: var(--color-accent);"
-              >
-                {fact.year}
-              </span>
+              {fact.year}
+            </span>
 
-              <p class="text-[0.9375rem] m-0 leading-relaxed" style="color: var(--color-text-muted);">
-                {fact.text}
-              </p>
-            </div>
-          ))
-        }
+            <p class="text-[0.9375rem] m-0 leading-relaxed" style="color: var(--color-text-muted);">
+              {fact.text}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </div>
@@ -269,32 +271,30 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
       </h2>
 
       <div class="grid gap-3" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));">
-        {
-          categories.map((cat) => (
-            <a
-              href={`/categories/${cat.name}`}
-              style="background: var(--color-surface-raised); border-color: var(--color-border);"
-              onmouseout="this.style.transform='';this.style.borderColor='var(--color-border)';this.style.boxShadow='';"
-              class="flex flex-col gap-2 py-5 px-5 rounded-xl border no-underline transition-[transform,box-shadow,border-color] duration-150"
-              onmouseover="this.style.transform='translateY(-2px)';this.style.borderColor='var(--color-accent)';this.style.boxShadow='0 4px 16px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <CategoryBadge category={cat.name} size="md" />
+        {categories.map((cat) => (
+          <a
+            href={`/categories/${cat.name}`}
+            style="background: var(--color-surface-raised); border-color: var(--color-border);"
+            onmouseout="this.style.transform='';this.style.borderColor='var(--color-border)';this.style.boxShadow='';"
+            class="flex flex-col gap-2 py-5 px-5 rounded-xl border no-underline transition-[transform,box-shadow,border-color] duration-150"
+            onmouseover="this.style.transform='translateY(-2px)';this.style.borderColor='var(--color-accent)';this.style.boxShadow='0 4px 16px color-mix(in srgb, var(--color-accent) 10%, transparent)';"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <CategoryBadge category={cat.name} size="md" />
 
-                <span
-                  class="text-[0.8125rem] font-semibold"
-                  style="color: var(--color-text-faint); font-variant-numeric: tabular-nums;"
-                >
-                  {cat.count}
-                </span>
-              </div>
-
-              <span class="text-[0.8125rem] italic" style="color: var(--color-text-muted);">
-                {cat.tagline}
+              <span
+                class="text-[0.8125rem] font-semibold"
+                style="color: var(--color-text-faint); font-variant-numeric: tabular-nums;"
+              >
+                {cat.count}
               </span>
-            </a>
-          ))
-        }
+            </div>
+
+            <span class="text-[0.8125rem] italic" style="color: var(--color-text-muted);">
+              {cat.tagline}
+            </span>
+          </a>
+        ))}
       </div>
     </div>
   </div>
@@ -314,25 +314,23 @@ const totalWeight = Object.values(RARITY_WEIGHTS).reduce((a, b) => a + b, 0);
       </p>
 
       <div class="grid gap-[0.875rem]" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
-        {
-          RARITIES.map((r) => (
-            <div
-              class={`${r.badgeClass} py-5 px-6 rounded-xl flex flex-col gap-[0.375rem] transition-transform duration-150 hover:-translate-y-px`}
-            >
-              <div class="flex items-baseline justify-between gap-2">
-                <span class="text-base font-bold tracking-[-0.01em]">{r.label}</span>
+        {RARITIES.map((r) => (
+          <div
+            class={`${r.badgeClass} py-5 px-6 rounded-xl flex flex-col gap-[0.375rem] transition-transform duration-150 hover:-translate-y-px`}
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-base font-bold tracking-[-0.01em]">{r.label}</span>
 
-                <span class="text-[0.8125rem] font-bold opacity-70" style="font-family: var(--font-mono);">
-                  {Math.round((r.weight / totalWeight) * 100)}%
-                </span>
-              </div>
-
-              <p class="text-sm m-0 italic" style="color: var(--color-text-muted);">
-                {r.tagline}
-              </p>
+              <span class="text-[0.8125rem] font-bold opacity-70" style="font-family: var(--font-mono);">
+                {Math.round((r.weight / totalWeight) * 100)}%
+              </span>
             </div>
-          ))
-        }
+
+            <p class="text-sm m-0 italic" style="color: var(--color-text-muted);">
+              {r.tagline}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </div>

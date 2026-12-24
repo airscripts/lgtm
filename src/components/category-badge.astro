@@ -30,18 +30,16 @@ const badgeStyle = color
   : 'color: var(--color-text-muted); background: var(--color-surface-raised); border-color: var(--color-border);';
 ---
 
-{
-  href ? (
-    <a
-      href={href}
-      style={badgeStyle}
-      class={`inline-flex items-center font-medium rounded-md border no-underline transition-opacity duration-150 hover:opacity-80 ${sizeClasses}`}
-    >
-      {label}
-    </a>
-  ) : (
-    <span style={badgeStyle} class={`inline-flex items-center font-medium rounded-md border ${sizeClasses}`}>
-      {label}
-    </span>
-  )
-}
+{href ? (
+  <a
+    href={href}
+    style={badgeStyle}
+    class={`inline-flex items-center font-medium rounded-md border no-underline transition-opacity duration-150 hover:opacity-80 ${sizeClasses}`}
+  >
+    {label}
+  </a>
+) : (
+  <span style={badgeStyle} class={`inline-flex items-center font-medium rounded-md border ${sizeClasses}`}>
+    {label}
+  </span>
+)}
