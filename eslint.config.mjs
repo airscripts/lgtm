@@ -24,6 +24,23 @@ export default tseslint.config(
   },
 
   {
+    files: ['action/**/*.js'],
+
+    // A workflow shows what the action prints.
+    rules: { 'no-console': 'off' },
+
+    languageOptions: {
+      globals: {
+        AbortSignal: 'readonly',
+        URL: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+        process: 'readonly',
+      },
+    },
+  },
+
+  {
     ignores: ['dist/', '.vercel/', '.astro/', 'node_modules/'],
   },
 );

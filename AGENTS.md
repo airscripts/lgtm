@@ -8,6 +8,8 @@ LGTM is a fully static Astro site that catalogs alternate meanings for the acron
 
 ```text
 lgtm/
+  action.yml                  # the review action, as GitHub reads it
+  action/                     # its code: plain JavaScript without dependencies or a build
   data/
     lgtm.json                 # canonical content source
   public/
@@ -57,6 +59,7 @@ lgtm/
 - Put client-side stateful UI in `src/components/*.tsx`.
 - Put build-time data access and pure helpers in `src/lib/`.
 - Put shared test factories and setup in `src/test/`.
+- Keep `action/` free of dependencies: GitHub runs it as it is in the repository. It never fails a review; only a wrong input is an error.
 - Keep the repo root limited to project config, lockfiles, and top-level docs.
 - Do not add alternate data sources; `data/lgtm.json` remains the canonical content store.
 
