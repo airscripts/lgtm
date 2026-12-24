@@ -1,5 +1,6 @@
 ---
 import { CATEGORY_LABELS } from '@/lib/lgtm';
+import { CATEGORY_COLORS } from '@/lib/content';
 
 type Props = {
   href?: string;
@@ -13,17 +14,7 @@ const label = CATEGORY_LABELS[category] ?? category;
 const sizeClasses =
   size === 'sm' ? 'text-[0.6875rem] py-[0.2em] px-[0.55em]' : 'text-[0.8125rem] py-[0.3em] px-[0.7em]';
 
-const categoryColors: Record<string, string> = {
-  funny: '#f59e0b',
-  sarcastic: '#ef4444',
-  wholesome: '#10b981',
-  nerd: '#6366f1',
-  existential: '#8b5cf6',
-  corporate: '#0ea5e9',
-  chaotic: '#f97316',
-};
-
-const color = categoryColors[category];
+const color = CATEGORY_COLORS[category];
 
 const badgeStyle = color
   ? `color: ${color}; background: color-mix(in srgb, ${color} 10%, var(--color-surface)); border-color: color-mix(in srgb, ${color} 25%, transparent);`

@@ -2,7 +2,20 @@ import rawData from '../../data/lgtm.json';
 
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 
-export type Category = 'funny' | 'sarcastic' | 'wholesome' | 'nerd' | 'existential' | 'corporate' | 'chaotic';
+export const CATEGORIES = [
+  'funny',
+  'sarcastic',
+  'wholesome',
+  'nerd',
+  'mateo',
+  'meijin',
+  'beelzebub',
+  'existential',
+  'corporate',
+  'chaotic',
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export type LGTMEntry = {
   id: number;

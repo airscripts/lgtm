@@ -1,6 +1,7 @@
 import { PAGE_SIZE } from '@/lib/config';
 import { makeEntry } from '@/test/fixtures';
-import { render, screen } from '@testing-library/react';
+import { DEFAULT_SETTINGS, saveSettings } from '@/lib/settings';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { CategoryEntries } from '@/components/category-entries';
 
@@ -8,6 +9,7 @@ describe('category entries', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal('scrollTo', vi.fn());
+    localStorage.clear();
   });
 
   test('should render all entry links when count is below page size', () => {
@@ -54,5 +56,23 @@ describe('category entries', () => {
     const entries = Array.from({ length: PAGE_SIZE + 1 }, (_, i) => makeEntry({ id: i + 1 }));
     render(<CategoryEntries entries={entries} />);
     expect(screen.getByLabelText('Next page')).toBeInTheDocument();
+  });
+
+  test('should stay on the last page when a larger page size removes the current one', () => {
+    saveSettings({ ...DEFAULT_SETTINGS, pageSize: 10 });
+
+    const entries = Array.from({ length: 60 }, (_, i) => makeEntry({ id: i + 1 }));
+    render(<CategoryEntries entries={entries} />);
+
+    fireEvent.click(screen.getByLabelText('Page 6'));
+    expect(screen.getByText('#60')).toBeInTheDocument();
+
+    act(() => {
+      saveSettings({ ...DEFAULT_SETTINGS, pageSize: 50 });
+    });
+
+    expect(screen.getAllByRole('link')).toHaveLength(10);
+    expect(screen.getByText('#60')).toBeInTheDocument();
+    expect(screen.getByLabelText('Page 2')).toHaveAttribute('aria-current', 'page');
   });
 });

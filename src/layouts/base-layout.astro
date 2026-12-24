@@ -3,12 +3,14 @@ import '@/styles/global.css';
 import { Settings } from 'lucide-react';
 import { Mascot } from '@/components/mascot';
 import { SETTINGS_KEY } from '@/lib/settings';
+import { canonicalPath } from '@/lib/canonical';
 import { SITE_URL, THEME_STORAGE_KEY } from '@/lib/config';
 import { ThemeSwitcher } from '@/components/theme-switcher';
 
 type Props = {
   title?: string;
   ogTitle?: string;
+  isNotFound?: boolean;
   description?: string;
   canonicalUrl?: string;
   ogDescription?: string;
@@ -22,9 +24,11 @@ const {
   ogDescription,
   canonicalUrl,
   mascotRarity,
+  isNotFound = false,
 } = Astro.props;
 
-const resolvedCanonical = canonicalUrl ?? new URL(Astro.url.pathname, SITE_URL).href;
+const pagePath = canonicalPath(Astro.url.pathname);
+const resolvedCanonical = canonicalUrl ?? new URL(pagePath, SITE_URL).href;
 const resolvedOgTitle = ogTitle ?? title;
 const resolvedOgDesc = ogDescription ?? description;
 const ogImageUrl = `${SITE_URL}/og-image.png`;
@@ -178,7 +182,7 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
         </nav>
       </div>
 
-      <div id="mobile-menu" class="mobile-menu sm:hidden" aria-hidden="true">
+      <div id="mobile-menu" class="mobile-menu sm:hidden" aria-hidden="true" inert>
         <div class="container">
           <div class="mobile-menu-inner">
             <a href="/browse" class="mobile-nav-link">
@@ -306,6 +310,7 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
         const open = toggle.getAttribute('aria-expanded') === 'true';
         toggle.setAttribute('aria-expanded', String(!open));
         menu?.setAttribute('aria-hidden', String(open));
+        menu?.toggleAttribute('inert', open);
         toggle.classList.toggle('is-open', !open);
         menu?.classList.toggle('is-open', !open);
       });
@@ -314,6 +319,7 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
         a.addEventListener('click', () => {
           toggle?.setAttribute('aria-expanded', 'false');
           menu.setAttribute('aria-hidden', 'true');
+          menu.setAttribute('inert', '');
           toggle?.classList.remove('is-open');
           menu.classList.remove('is-open');
         });
@@ -329,7 +335,7 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
       }
     </script>
 
-    <Mascot client:only="react" rarity={mascotRarity} isIndex={Astro.url.pathname === '/'} />
+    <Mascot client:only="react" rarity={mascotRarity} isIndex={pagePath === '/'} isNotFound={isNotFound} />
   </body>
 </html>
 

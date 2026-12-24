@@ -21,10 +21,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The footer no longer shows a space before the period.
+- Canonical and `og:url` addresses no longer end in `.html`, and the mascot greets on the home
+  page again.
+- The rarity odds on the home page are the odds of the draw.
+- Category and rarity lists no longer show an empty page after the page size changes.
+- Search ignores spaces around the query.
+- The home page statistics show without JavaScript.
+- The closed mobile menu is out of reach of the keyboard.
+- The copy button reports success only when the copy worked.
+- The skill weights filtered draws, works without a description or a writable cache, and
+  refreshes its cache once a day.
 
 ### Security
 
 - Updated Astro, React, and the other dependencies, which clears nearly all known advisories.
+- Workflow actions are pinned to commits, the deploy job receives only its two secrets, and an
+  older run cannot publish over a newer site.
+- The site sends `Strict-Transport-Security` and a tighter content policy.
+- Added a security policy.
 
 ## [1.0.0] - 2026-04-06
 

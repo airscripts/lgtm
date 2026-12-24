@@ -46,6 +46,13 @@ describe('browse filters', () => {
     expect(screen.queryByText('Beta')).not.toBeInTheDocument();
   });
 
+  test('should ignore spaces around the search query', () => {
+    render(<BrowseFilters entries={entries} />);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: ' Alpha ' } });
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+    expect(screen.queryByText('Beta')).not.toBeInTheDocument();
+  });
+
   test('should filter entries by description via search', () => {
     render(<BrowseFilters entries={entries} />);
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Second' } });

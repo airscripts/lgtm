@@ -25,8 +25,9 @@ export function CategoryEntries({ entries }: CategoryEntriesProps) {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  const totalPages = Math.ceil(entries.length / pageSize);
-  const start = (page - 1) * pageSize;
+  const totalPages = Math.max(1, Math.ceil(entries.length / pageSize));
+  const clampedPage = Math.min(page, totalPages);
+  const start = (clampedPage - 1) * pageSize;
   const slice = entries.slice(start, start + pageSize);
 
   function handlePageChange(pageNumber: number) {
@@ -69,7 +70,7 @@ export function CategoryEntries({ entries }: CategoryEntriesProps) {
         ))}
       </div>
 
-      <Pagination page={page} onPage={handlePageChange} totalPages={totalPages} />
+      <Pagination page={clampedPage} onPage={handlePageChange} totalPages={totalPages} />
     </div>
   );
 }

@@ -175,8 +175,9 @@ export function BrowseFilters({ entries }: BrowseFiltersProps) {
   const filtered = useMemo(() => {
     let result = entries;
 
-    if (search.trim()) {
-      const searchQuery = search.toLowerCase();
+    const searchQuery = search.trim().toLowerCase();
+
+    if (searchQuery) {
       result = result.filter((entry) => matchesSearch(entry, searchQuery));
     }
 

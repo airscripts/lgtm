@@ -105,6 +105,6 @@ export function contextFromPath(pathname: string): MascotContext {
   if (pathname.startsWith('/browse')) return 'browse';
   if (pathname.startsWith('/random')) return 'random';
   if (pathname.match(/^\/lgtm\/\d+/)) return 'idle';
-  if (pathname === '/404' || pathname.includes('404')) return '404';
+  if (pathname === '/404') return '404';
   return 'idle';
 }

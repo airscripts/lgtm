@@ -112,7 +112,6 @@ Test files live in `src/test/` and cover:
 - `lgtm.test.ts` — data loader functions and constants
 - `random.test.ts` — weighted random selection logic
 - `ThemeSwitcher.test.tsx` — 3-state cycle, localStorage persistence, aria labels
-- `RandomGenerator.test.tsx` — rendering, navigation calls, generate interaction
 - `LegendaryEffect.test.tsx` — particle component rendering and accessibility attributes
 
 ---
@@ -134,7 +133,7 @@ See `.github/workflows/main.yml`.
 
 ## Deployment
 
-Deployed as a static site on Cloudflare Pages. The Deploy workflow publishes every push to `main`; pull requests are built and tested but not deployed. Security headers live in `public/_headers`. No server functions are used.
+Deployed as a static site on Cloudflare Pages. The Deploy workflow publishes every push to `main`; pull requests are built and tested but not deployed. A run whose commit is no longer the head of `main` publishes nothing, so an older run cannot replace a newer site, and going back takes a revert commit. Security headers live in `public/_headers`. No server functions are used.
 
 To deploy your own fork, create a Cloudflare Pages project named `lgtm` and add `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
 

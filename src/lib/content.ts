@@ -18,6 +18,8 @@ export const CATEGORY_COLORS: Record<string, string> = {
   sarcastic: '#ef4444',
   wholesome: '#10b981',
   mateo: '#ec4899',
+  meijin: '#14b8a6',
+  beelzebub: '#e11d48',
   nerd: '#6366f1',
   existential: '#8b5cf6',
   corporate: '#0ea5e9',

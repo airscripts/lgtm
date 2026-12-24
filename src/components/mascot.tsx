@@ -8,6 +8,7 @@ import { useRef, useState, useEffect, useCallback, Fragment } from 'react';
 export type MascotProps = {
   rarity?: Rarity;
   isIndex?: boolean;
+  isNotFound?: boolean;
 };
 
 const BOT_W = 56;
@@ -93,7 +94,8 @@ function accentForRarity(rarity: Rarity | undefined): string {
   return rarity ? map[rarity] : 'var(--color-accent)';
 }
 
-function resolvePageContext(rarity: Rarity | undefined): MascotContext {
+function resolvePageContext(rarity: Rarity | undefined, isNotFound: boolean): MascotContext {
+  if (isNotFound) return '404';
   if (rarity) return rarity as MascotContext;
   return contextFromPath(window.location.pathname);
 }
@@ -315,13 +317,10 @@ function cursorStyle(visible: boolean): CSSProperties {
   };
 }
 
-export function Mascot({ rarity, isIndex }: MascotProps) {
-  const [enabled, setEnabled] = useState(true);
+export function Mascot(props: MascotProps) {
+  const [enabled, setEnabled] = useState(() => loadSettings().mascot);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setEnabled(loadSettings().mascot);
-
     function onStorage(e: StorageEvent) {
       if (e.key !== SETTINGS_KEY) return;
       setEnabled(loadSettings().mascot);
@@ -331,6 +330,13 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
     return () => window.removeEventListener('storage', onStorage);
   }, []);
 
+  // The timers live in the active mascot, so turning it off unmounts them all at once.
+  if (!enabled) return null;
+
+  return <ActiveMascot {...props} />;
+}
+
+function ActiveMascot({ rarity, isIndex, isNotFound = false }: MascotProps) {
   const [pos, setPos] = useState<Pos>(() => {
     const saved = loadSavedPos();
     return saved && isPosInViewport(saved) ? saved : defaultPos();
@@ -356,6 +362,7 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
   const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const typeTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const blinkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const blinkEndTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const idleAnimRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const say = useCallback((ctx: MascotContext) => {
@@ -390,6 +397,13 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (typeTimer.current) clearInterval(typeTimer.current);
+      if (bubbleTimer.current) clearTimeout(bubbleTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
     function onResize() {
       const next = defaultPos();
       homePos.current = next;
@@ -408,9 +422,9 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
   }, [say, isIndex]);
 
   useEffect(() => {
-    const t = setTimeout(() => say(resolvePageContext(rarity)), 3200);
+    const t = setTimeout(() => say(resolvePageContext(rarity, isNotFound)), 3200);
     return () => clearTimeout(t);
-  }, [say, rarity]);
+  }, [say, rarity, isNotFound]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -430,7 +444,7 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
       blinkTimer.current = setTimeout(() => {
         setIsBlinking(true);
 
-        setTimeout(() => {
+        blinkEndTimer.current = setTimeout(() => {
           setIsBlinking(false);
           scheduleBlink();
         }, 140);
@@ -441,6 +455,7 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
 
     return () => {
       if (blinkTimer.current) clearTimeout(blinkTimer.current);
+      if (blinkEndTimer.current) clearTimeout(blinkEndTimer.current);
     };
   }, []);
 
@@ -514,8 +529,6 @@ export function Mascot({ rarity, isIndex }: MascotProps) {
 
   const bobY = prefersReducedMotion ? 0 : bobOffset(idleTick);
   const showCursor = isTalking && isStillTyping(shownLine, fullLine);
-
-  if (!enabled) return null;
 
   return (
     <Fragment>
