@@ -10,10 +10,48 @@ Live at: https://lgtm.airscript.it
 
 LGTM collects hundreds alternative meanings for "LGTM" (Looks Good To Me), organized by:
 
-- **Rarity** — common, regular, rare, legendary (weighted random generation)
-- **Category** — funny, sarcastic, wholesome, dev, existential, corporate, chaotic
+- **Rarity**: common, rare, epic, legendary (weighted random generation)
+- **Category**: beelzebub, chaotic, corporate, existential, funny, mateo, meijin, nerd, sarcastic, wholesome
 
 The site is fully static (no server-side rendering, no database). All data lives in `data/lgtm.json`.
+
+---
+
+## Review Action
+
+The action comments a random meaning when somebody approves a pull request. Each pull request gets one, however many people approve it.
+
+```yaml
+name: LGTM
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  pull-requests: write
+
+# Two approvals at once take turns, so that the second one sees the comment of the first.
+concurrency: lgtm-${{ github.event.pull_request.number }}-${{ github.event.review.state }}
+
+jobs:
+  meaning:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: airscripts/lgtm@1.1.0
+```
+
+| Input      | Description                                                                     |
+| :--------- | :------------------------------------------------------------------------------ |
+| `category` | Only these categories, separated by commas, such as `nerd, wholesome`           |
+| `rarity`   | Only these rarities, separated by commas: `common`, `rare`, `epic`, `legendary` |
+| `token`    | The token that writes the comment, by default the one of the workflow           |
+
+- It sends nothing anywhere but to GitHub, and it needs no checkout.
+- On a pull request from a fork, GitHub normally gives the workflow a token that can only read. The meaning is then in the summary of the run.
+- A meaning that cannot be written is a warning. Only a wrong input fails the run.
 
 ---
 
@@ -108,3 +146,9 @@ To deploy your own fork, create a Cloudflare Pages project named `lgtm` and add 
 2. Add new entries to `data/lgtm.json` following the existing schema (numeric `id`, `acronym: "LGTM"`, `meaning`, `category`, `rarity`, optional `description` and `tags`)
 3. Keep IDs contiguous — the next ID is `max(existing ids) + 1`
 4. Run `pnpm build` and `pnpm test` before opening a pull request
+
+---
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

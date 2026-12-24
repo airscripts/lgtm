@@ -1,0 +1,22 @@
+name: LGTM Meanings
+description: Comments what LGTM really means when somebody approves a pull request.
+author: airscripts
+
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  category:
+    description: Take meanings only from these categories, separated by commas.
+
+  rarity:
+    description: Take meanings only of these rarities, separated by commas.
+
+  token:
+    description: The token that writes the comment.
+    default: ${{ github.token }}
+
+runs:
+  using: node24
+  main: action/index.js

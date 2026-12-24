@@ -27,3 +27,11 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      # Outside of a review it says nothing, so this proves that GitHub can load and start it.
+      - name: Action
+        uses: ./
+
+        with:
+          category: nerd, wholesome
+          rarity: legendary
