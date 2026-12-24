@@ -7,20 +7,36 @@ export type CopyShareButtonProps = {
   label?: string;
 };
 
+function copyWithSelection(text: string): boolean {
+  const input = document.createElement('input');
+  input.value = text;
+  document.body.appendChild(input);
+  input.select();
+
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    document.body.removeChild(input);
+  }
+}
+
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return copyWithSelection(text);
+  }
+}
+
 export function CopyShareButton({ url, label = 'Copy share link' }: CopyShareButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      const input = document.createElement('input');
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-    }
+    const isCopied = await copyToClipboard(url);
+    if (!isCopied) return;
 
     setCopied(true);
     setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);

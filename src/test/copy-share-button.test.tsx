@@ -80,6 +80,43 @@ describe('copy share button', () => {
     });
 
     expect(document.execCommand).toHaveBeenCalledWith('copy');
+    expect(screen.getByText('Copied!')).toBeInTheDocument();
+  });
+
+  test('should not show "Copied!" when the fallback copy reports failure', async () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
+    });
+
+    vi.mocked(document.execCommand).mockReturnValue(false);
+
+    render(<CopyShareButton url="https://example.com" />);
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button'));
+    });
+
+    expect(screen.queryByText('Copied!')).not.toBeInTheDocument();
+    expect(screen.getByText('Copy share link')).toBeInTheDocument();
+  });
+
+  test('should not show "Copied!" when the fallback copy throws', async () => {
+    Object.assign(navigator, {
+      clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
+    });
+
+    vi.mocked(document.execCommand).mockImplementation(() => {
+      throw new Error('unsupported');
+    });
+
+    render(<CopyShareButton url="https://example.com" />);
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button'));
+    });
+
+    expect(screen.queryByText('Copied!')).not.toBeInTheDocument();
+    expect(document.querySelector('input')).toBeNull();
   });
 
   afterEach(() => {
