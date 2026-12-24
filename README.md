@@ -146,3 +146,9 @@ To deploy your own fork, create a Cloudflare Pages project named `lgtm` and add 
 2. Add new entries to `data/lgtm.json` following the existing schema (numeric `id`, `acronym: "LGTM"`, `meaning`, `category`, `rarity`, optional `description` and `tags`)
 3. Keep IDs contiguous — the next ID is `max(existing ids) + 1`
 4. Run `pnpm build` and `pnpm test` before opening a pull request
+
+---
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).

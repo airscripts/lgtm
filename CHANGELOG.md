@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A GitHub Action that comments a random meaning when somebody approves a pull request.
+- The MIT License, so that others may use the code and the meanings.
 - A skill that lets an agent look up meanings.
 - The Beelzebub category with thirteen meanings, and two new ones for Gayjin Mateo and Meijin.
 
