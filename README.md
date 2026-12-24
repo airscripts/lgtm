@@ -17,6 +17,43 @@ The site is fully static (no server-side rendering, no database). All data lives
 
 ---
 
+## Review Action
+
+The action comments a random meaning when somebody approves a pull request. Each pull request gets one, however many people approve it.
+
+```yaml
+name: LGTM
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  pull-requests: write
+
+concurrency: lgtm-${{ github.event.pull_request.number }}
+
+jobs:
+  meaning:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: airscripts/lgtm@1.1.0
+```
+
+| Input      | Description                                                                     |
+| :--------- | :------------------------------------------------------------------------------ |
+| `category` | Only these categories, separated by commas, such as `nerd, wholesome`           |
+| `rarity`   | Only these rarities, separated by commas: `common`, `rare`, `epic`, `legendary` |
+| `token`    | The token that writes the comment, by default the one of the workflow           |
+
+- It sends nothing anywhere but to GitHub, and it needs no checkout.
+- On a pull request from a fork, GitHub gives the workflow a token that can only read. The meaning is then in the summary of the run.
+- A meaning that cannot be written is a warning. Only a wrong input fails the run.
+
+---
+
 ## Installation
 
 Requires Node.js >= 24 and pnpm >= 10.
