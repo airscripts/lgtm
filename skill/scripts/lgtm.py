@@ -6,6 +6,7 @@ import json
 import os
 import random
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.request
@@ -42,12 +43,29 @@ def write_cache(entries):
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
 
     # Written beside the cache and then renamed, so a failed write never leaves half a file.
-    partial = CACHE_FILE.with_suffix(".tmp")
-
-    with open(partial, "w", encoding="utf-8") as f:
+    # The name is unique, so two runs at once cannot write into each other's file.
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", dir=CACHE_FILE.parent, suffix=".tmp", delete=False
+    ) as f:
         json.dump(entries, f, indent=2)
 
-    os.replace(partial, CACHE_FILE)
+    os.replace(f.name, CACHE_FILE)
+
+
+def keep_for_later(entries):
+    """Cache the entries, and carry on without a cache where none can be written."""
+    try:
+        write_cache(entries)
+    except OSError as e:
+        print(f"Could not write the cache: {clean(e)}", file=sys.stderr)
+
+
+def postpone_refresh():
+    """Count an expired cache as fresh again, so a machine without network asks once a day."""
+    try:
+        os.utime(CACHE_FILE)
+    except OSError:
+        pass
 
 
 def fetch_data():
@@ -66,7 +84,8 @@ def fetch_data():
         if entries is None:
             raise ValueError("the dataset holds no entries")
 
-        write_cache(entries)
+        keep_for_later(entries)
+
         return entries
     except Exception as e:
         print(f"Error fetching data: {clean(e)}", file=sys.stderr)
@@ -104,6 +123,7 @@ def load_data():
 
     if cached:
         print("Using the expired cache.", file=sys.stderr)
+        postpone_refresh()
 
     return cached
 
@@ -111,7 +131,9 @@ def load_data():
 def rarity_of(entry):
     rarity = entry.get("rarity")
 
-    return rarity if rarity in RARITY_WEIGHTS else DEFAULT_RARITY
+    is_known = isinstance(rarity, str) and rarity in RARITY_WEIGHTS
+
+    return rarity if is_known else DEFAULT_RARITY
 
 
 def weighted_random(entries):
