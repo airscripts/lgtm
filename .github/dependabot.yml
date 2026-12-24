@@ -13,10 +13,14 @@ updates:
       site:
         update-types: [minor, patch]
 
-    # typescript-eslint does not support TypeScript 7 yet.
     ignore:
+      # typescript-eslint does not support TypeScript 7 yet.
       - dependency-name: typescript
         versions: [">=7"]
+
+      # The types belong to the version of Node that runs, which is 24.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /

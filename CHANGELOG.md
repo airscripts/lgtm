@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- Updated Astro, React, and every other dependency, which clears nearly all known advisories.
+- Updated Astro, React, and the other dependencies, which clears nearly all known advisories.
 
 ## [1.0.0] - 2026-04-06
 
