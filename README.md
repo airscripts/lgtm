@@ -74,7 +74,6 @@ Test files live in `src/test/` and cover:
 - `lgtm.test.ts` — data loader functions and constants
 - `random.test.ts` — weighted random selection logic
 - `ThemeSwitcher.test.tsx` — 3-state cycle, localStorage persistence, aria labels
-- `RandomGenerator.test.tsx` — rendering, navigation calls, generate interaction
 - `LegendaryEffect.test.tsx` — particle component rendering and accessibility attributes
 
 ---

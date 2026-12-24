@@ -21,10 +21,12 @@ lgtm/
     layouts/
       base-layout.astro       # shared shell, nav, footer, head tags
     lib/                      # data access, config, settings, content helpers
+      canonical.ts
       config.ts
       content.ts
       lgtm.ts
       mascot-lines.ts
+      odds.ts
       random.ts
       settings.ts
     pages/                    # Astro routes, including dynamic pages
@@ -81,7 +83,7 @@ lgtm/
 
 ```typescript
 export function CountUp({ to, duration = 1400, className }: CountUpProps) {
-  const [value, setValue] = useState(0);
+  const [animatedValue, setAnimatedValue] = useState<number | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 }
@@ -223,11 +225,11 @@ function isValidPageSize(value: unknown): value is PageSize {
 - Use `PascalCase` for exported React components and type aliases.
 
 ```typescript
-export type RandomGeneratorProps = {
+export type CategoryEntriesProps = {
   entries: LGTMEntry[];
 };
 
-export function RandomGenerator({ entries, initialEntry }: RandomGeneratorProps) {
+export function CategoryEntries({ entries }: CategoryEntriesProps) {
 ```
 
 - Use `SCREAMING_SNAKE_CASE` for exported constants and lookup maps that behave like constants.
