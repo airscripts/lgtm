@@ -10,8 +10,8 @@ Live at: https://lgtm.airscript.it
 
 LGTM collects hundreds alternative meanings for "LGTM" (Looks Good To Me), organized by:
 
-- **Rarity** — common, regular, rare, legendary (weighted random generation)
-- **Category** — funny, sarcastic, wholesome, dev, existential, corporate, chaotic
+- **Rarity**: common, rare, epic, legendary (weighted random generation)
+- **Category**: beelzebub, chaotic, corporate, existential, funny, mateo, meijin, nerd, sarcastic, wholesome
 
 The site is fully static (no server-side rendering, no database). All data lives in `data/lgtm.json`.
 
@@ -31,7 +31,8 @@ on:
 permissions:
   pull-requests: write
 
-concurrency: lgtm-${{ github.event.pull_request.number }}
+# Two approvals at once take turns, so that the second one sees the comment of the first.
+concurrency: lgtm-${{ github.event.pull_request.number }}-${{ github.event.review.state }}
 
 jobs:
   meaning:
@@ -49,7 +50,7 @@ jobs:
 | `token`    | The token that writes the comment, by default the one of the workflow           |
 
 - It sends nothing anywhere but to GitHub, and it needs no checkout.
-- On a pull request from a fork, GitHub gives the workflow a token that can only read. The meaning is then in the summary of the run.
+- On a pull request from a fork, GitHub normally gives the workflow a token that can only read. The meaning is then in the summary of the run.
 - A meaning that cannot be written is a warning. Only a wrong input fails the run.
 
 ---

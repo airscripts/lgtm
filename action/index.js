@@ -27,7 +27,10 @@ async function request(path, options = {}) {
     },
   });
 
-  if (!response.ok) throw Object.assign(new Error(`GitHub answered ${response.status}.`), { status: response.status });
+  if (!response.ok) {
+    const { message = '' } = await response.json().catch(() => ({}));
+    throw Object.assign(new Error(`GitHub answered ${response.status}: ${message}`), { status: response.status });
+  }
 
   return response.json();
 }
@@ -47,7 +50,7 @@ async function hasComment(number) {
 function reasonFor(error) {
   if (error.status !== 403 && error.status !== 404) return error.message;
 
-  return 'The token may not write comments. Give the job "pull-requests: write". On a pull request from a fork, GitHub never allows it.';
+  return `${error.message}. The job may need "pull-requests: write", which a pull request from a fork usually cannot get.`;
 }
 
 async function run() {

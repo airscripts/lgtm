@@ -38,7 +38,9 @@ beforeEach(async () => {
       const isRefused = request.method === 'POST' && refusal;
 
       response.writeHead(isRefused ? refusal! : 200, { 'content-type': 'application/json' });
-      response.end(JSON.stringify(request.method === 'GET' ? comments.slice((page - 1) * 100, page * 100) : {}));
+
+      const found = comments.slice((page - 1) * 100, page * 100);
+      response.end(JSON.stringify(isRefused ? { message: 'Resource not accessible' } : found));
     });
   });
 
@@ -121,7 +123,7 @@ describe('review action', () => {
 
     expect(code).toBe(0);
     expect(output).toContain('::warning::The meaning is only in the summary of this run.');
-    expect(output).toContain('Give the job "pull-requests: write"');
+    expect(output).toContain('GitHub answered 403: Resource not accessible. The job may need "pull-requests: write"');
     expect(summary).toContain('**LGTM: [');
   });
 
@@ -141,6 +143,15 @@ describe('review action', () => {
 
     expect(code).toBe(1);
     expect(output).toContain(message);
+  });
+});
+
+describe('description of the action', () => {
+  test('should offer what the program reads', () => {
+    const inputs = readFileSync('action.yml', 'utf8').split('inputs:')[1]!.split('runs:')[0]!;
+
+    expect([...inputs.matchAll(/^ {2}(\w+):$/gm)].map(([, name]) => name)).toEqual(['category', 'rarity', 'token']);
+    expect(inputs).toContain('default: ${{ github.token }}');
   });
 });
 
@@ -176,7 +187,8 @@ describe('comment of the action', () => {
     expect(body).toContain('See \\#1 \\[x\\](y)');
   });
 
-  test('should mention nobody', () => {
-    for (const entry of getAllEntries()) expect(commentFor(entry)).not.toContain('@');
+  test('should mention nobody and link no issue', () => {
+    // GitHub links both even behind a backslash.
+    for (const { meaning, description = '' } of getAllEntries()) expect(meaning + description).not.toMatch(/@|#\d/);
   });
 });
