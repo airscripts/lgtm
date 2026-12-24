@@ -52,8 +52,7 @@ function showTags(): boolean {
   <div
     class="absolute top-0 left-0 right-0 h-[3px] rounded-t-xl"
     style={rarityStripeStyle[entry.rarity] ?? rarityStripeStyle.common}
-  >
-  </div>
+  ></div>
 
   <div class="mb-4">
     <div class="flex items-center gap-2 flex-wrap">
@@ -80,44 +79,38 @@ function showTags(): boolean {
     </p>
 
     <h2 style="color: var(--color-text);" class={`m-0 font-bold leading-[1.25] tracking-[-0.01em] ${meaningSize}`}>
-      {
-        showLink ? (
-          <a
-            href={detailUrl}
-            style="color: inherit;"
-            onmouseout="this.style.color='inherit';"
-            class="no-underline transition-colors duration-150"
-            onmouseover="this.style.color='var(--color-accent)';"
-          >
-            {entry.meaning}
-          </a>
-        ) : (
-          entry.meaning
-        )
-      }
+      {showLink ? (
+        <a
+          href={detailUrl}
+          style="color: inherit;"
+          onmouseout="this.style.color='inherit';"
+          class="no-underline transition-colors duration-150"
+          onmouseover="this.style.color='var(--color-accent)';"
+        >
+          {entry.meaning}
+        </a>
+      ) : (
+        entry.meaning
+      )}
     </h2>
 
-    {
-      entry.description && variant !== 'compact' && (
-        <p style="color: var(--color-text-muted);" class="text-[0.9375rem] leading-[1.55] mt-2 mb-0">
-          {entry.description}
-        </p>
-      )
-    }
+    {entry.description && variant !== 'compact' && (
+      <p style="color: var(--color-text-muted);" class="text-[0.9375rem] leading-[1.55] mt-2 mb-0">
+        {entry.description}
+      </p>
+    )}
   </div>
 
-  {
-    showTags() && (
-      <div style="border-color: var(--color-border);" class="mt-4 pt-[0.875rem] border-t flex flex-wrap gap-[0.375rem]">
-        {entry.tags?.map((tag) => (
-          <span
-            class="text-[0.75rem] py-[0.1em] px-[0.4em] rounded"
-            style="font-family: var(--font-mono); color: var(--color-text-faint); background: var(--color-surface-raised);"
-          >
-            #{tag}
-          </span>
-        ))}
-      </div>
-    )
-  }
+  {showTags() && (
+    <div style="border-color: var(--color-border);" class="mt-4 pt-[0.875rem] border-t flex flex-wrap gap-[0.375rem]">
+      {entry.tags?.map((tag) => (
+        <span
+          class="text-[0.75rem] py-[0.1em] px-[0.4em] rounded"
+          style="font-family: var(--font-mono); color: var(--color-text-faint); background: var(--color-surface-raised);"
+        >
+          #{tag}
+        </span>
+      ))}
+    </div>
+  )}
 </article>

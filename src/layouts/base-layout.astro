@@ -150,7 +150,9 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
               Rarities
             </a>
 
-            <a href="/random" class="btn-nav-random mr-1">Random</a>
+            <a href="/random" class="btn-nav-random mr-1">
+              Random
+            </a>
             <ThemeSwitcher client:load />
 
             <a href="/settings" aria-label="Settings" title="Settings" class="nav-settings-btn">
@@ -179,11 +181,21 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
       <div id="mobile-menu" class="mobile-menu sm:hidden" aria-hidden="true">
         <div class="container">
           <div class="mobile-menu-inner">
-            <a href="/browse" class="mobile-nav-link">Browse</a>
-            <a href="/categories" class="mobile-nav-link">Categories</a>
-            <a href="/rarities" class="mobile-nav-link">Rarities</a>
-            <a href="/settings" class="mobile-nav-link">Settings</a>
-            <a href="/random" class="mobile-nav-random">Random</a>
+            <a href="/browse" class="mobile-nav-link">
+              Browse
+            </a>
+            <a href="/categories" class="mobile-nav-link">
+              Categories
+            </a>
+            <a href="/rarities" class="mobile-nav-link">
+              Rarities
+            </a>
+            <a href="/settings" class="mobile-nav-link">
+              Settings
+            </a>
+            <a href="/random" class="mobile-nav-random">
+              Random
+            </a>
           </div>
         </div>
       </div>
@@ -197,7 +209,9 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
       <div class="container">
         <div class="footer-top">
           <div class="footer-brand">
-            <span class="footer-logo" style="font-family: var(--font-mono); color: var(--color-accent);">LGTM</span>
+            <span class="footer-logo" style="font-family: var(--font-mono); color: var(--color-accent);">
+              LGTM
+            </span>
 
             <p class="footer-tagline" style="color: var(--color-text-muted);">
               A playful catalog of alternative meanings for the famous code review acronym.
@@ -206,22 +220,46 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
 
           <div class="footer-nav-cols">
             <div class="footer-nav-col">
-              <span class="footer-col-heading" style="color: var(--color-text-faint);"> Explore </span>
-              <a href="/browse" class="footer-link" style="color: var(--color-text-muted);"> Browse All </a>
-              <a href="/categories" class="footer-link" style="color: var(--color-text-muted);"> Categories </a>
-              <a href="/rarities" class="footer-link" style="color: var(--color-text-muted);"> Rarities </a>
-              <a href="/settings" class="footer-link" style="color: var(--color-text-muted);"> Settings </a>
+              <span class="footer-col-heading" style="color: var(--color-text-faint);">
+                {' '}
+                Explore{' '}
+              </span>
+              <a href="/browse" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Browse All{' '}
+              </a>
+              <a href="/categories" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Categories{' '}
+              </a>
+              <a href="/rarities" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Rarities{' '}
+              </a>
+              <a href="/settings" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Settings{' '}
+              </a>
             </div>
 
             <div class="footer-nav-col">
-              <span class="footer-col-heading" style="color: var(--color-text-faint);"> Discover </span>
-              <a href="/random" class="footer-link" style="color: var(--color-text-muted);"> Random Entry </a>
+              <span class="footer-col-heading" style="color: var(--color-text-faint);">
+                {' '}
+                Discover{' '}
+              </span>
+              <a href="/random" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Random Entry{' '}
+              </a>
 
               <a class="footer-link" href="/rarities/legendary" style="color: var(--color-text-muted);">
                 Legendary Tier
               </a>
 
-              <a href="/rarities/epic" class="footer-link" style="color: var(--color-text-muted);"> Epic Tier </a>
+              <a href="/rarities/epic" class="footer-link" style="color: var(--color-text-muted);">
+                {' '}
+                Epic Tier{' '}
+              </a>
             </div>
           </div>
         </div>
@@ -230,7 +268,7 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
 
         <div class="footer-bottom">
           <p class="footer-copy" style="color: var(--color-text-faint);">
-            &copy; {new Date().getFullYear()} LGTM. Star on
+            &copy; {new Date().getFullYear()} LGTM. Star on{' '}
             <a
               target="_blank"
               class="footer-ext-link"
@@ -239,18 +277,22 @@ const ogImageUrl = `${SITE_URL}/og-image.png`;
               href="https://github.com/airscripts/lgtm"
             >
               GitHub
-            </a>.
+            </a>
+            .
           </p>
 
           <p class="footer-copy" style="color: var(--color-text-faint);">
-            Built by
+            Built by{' '}
             <a
               target="_blank"
               class="footer-ext-link"
               rel="noopener noreferrer"
               href="https://airscript.it"
-              style="color: var(--color-text-muted);">Airscript</a
-            >.
+              style="color: var(--color-text-muted);"
+            >
+              Airscript
+            </a>
+            .
           </p>
         </div>
       </div>

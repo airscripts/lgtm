@@ -73,6 +73,9 @@ export function RandomGenerator({ entries, initialEntry }: RandomGeneratorProps)
   useEffect(() => {
     if (!initialEntry) {
       const picked = weightedRandomExcluding(entries, 0);
+
+      // The page is built with a fixed entry, so the random one can only come after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCurrent(picked);
       history.replaceState(null, '', `/lgtm/${picked.id}`);
     }

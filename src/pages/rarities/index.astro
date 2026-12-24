@@ -34,48 +34,48 @@ const rarityData = rarities.map((rarity) => {
           Rarities
         </h1>
 
-        <p class="text-[1.0625rem] m-0" style="color: var(--color-text-muted);">Browse LGTM meanings by rarity tier.</p>
+        <p class="text-[1.0625rem] m-0" style="color: var(--color-text-muted);">
+          Browse LGTM meanings by rarity tier.
+        </p>
       </div>
 
       <div class="grid gap-4" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
-        {
-          rarityData.map(({ key, count, sample }) => (
-            <a
-              data-rarity={key}
-              href={`/rarities/${key}`}
-              style="background: var(--color-surface); border-color: var(--color-border);"
-              onmouseout="this.style.borderColor='var(--color-border)';this.style.boxShadow='';this.style.transform='';"
-              class="flex flex-col gap-4 p-6 rounded-[14px] border no-underline transition-[border-color,box-shadow,transform] duration-150"
-              onmouseover="this.style.borderColor='var(--color-accent)';this.style.boxShadow='0 4px 16px color-mix(in srgb, var(--color-accent) 10%, transparent)';this.style.transform='translateY(-2px)';"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <span
-                  class={`rarity-badge badge-${key} inline-flex items-center font-semibold tracking-[0.04em] uppercase whitespace-nowrap text-[0.75rem] py-[0.3em] px-[0.65em] rounded-md`}
-                >
-                  {RARITY_LABELS[key as Rarity] ?? key}
-                </span>
+        {rarityData.map(({ key, count, sample }) => (
+          <a
+            data-rarity={key}
+            href={`/rarities/${key}`}
+            style="background: var(--color-surface); border-color: var(--color-border);"
+            onmouseout="this.style.borderColor='var(--color-border)';this.style.boxShadow='';this.style.transform='';"
+            class="flex flex-col gap-4 p-6 rounded-[14px] border no-underline transition-[border-color,box-shadow,transform] duration-150"
+            onmouseover="this.style.borderColor='var(--color-accent)';this.style.boxShadow='0 4px 16px color-mix(in srgb, var(--color-accent) 10%, transparent)';this.style.transform='translateY(-2px)';"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class={`rarity-badge badge-${key} inline-flex items-center font-semibold tracking-[0.04em] uppercase whitespace-nowrap text-[0.75rem] py-[0.3em] px-[0.65em] rounded-md`}
+              >
+                {RARITY_LABELS[key as Rarity] ?? key}
+              </span>
 
-                <span
-                  class="text-[0.8125rem]"
-                  style="color: var(--color-text-faint); font-variant-numeric: tabular-nums;"
-                >
-                  {count} entries
-                </span>
-              </div>
+              <span
+                class="text-[0.8125rem]"
+                style="color: var(--color-text-faint); font-variant-numeric: tabular-nums;"
+              >
+                {count} entries
+              </span>
+            </div>
 
-              <div class="flex flex-col gap-[0.375rem]">
-                {sample.map((e) => (
-                  <p
-                    style="color: var(--color-text-muted);"
-                    class="text-[0.9375rem] m-0 leading-[1.4] italic overflow-hidden text-ellipsis whitespace-nowrap"
-                  >
-                    &ldquo;{e.meaning}&rdquo;
-                  </p>
-                ))}
-              </div>
-            </a>
-          ))
-        }
+            <div class="flex flex-col gap-[0.375rem]">
+              {sample.map((e) => (
+                <p
+                  style="color: var(--color-text-muted);"
+                  class="text-[0.9375rem] m-0 leading-[1.4] italic overflow-hidden text-ellipsis whitespace-nowrap"
+                >
+                  &ldquo;{e.meaning}&rdquo;
+                </p>
+              ))}
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </div>

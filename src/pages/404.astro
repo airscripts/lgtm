@@ -17,7 +17,9 @@ import BaseLayout from '@/layouts/base-layout.astro';
         <p class="not-found-eyebrow">Error 404</p>
 
         <h1 class="not-found-heading">
-          Page not<br />found
+          Page not
+          <br />
+          found
         </h1>
 
         <p class="not-found-sub">
@@ -25,27 +27,30 @@ import BaseLayout from '@/layouts/base-layout.astro';
         </p>
 
         <p class="not-found-body">
-          Whatever brought you here has vanished into the void. Try heading home or browsing all {' '}
-          <strong>LGTM</strong> meanings instead.
+          Whatever brought you here has vanished into the void. Try heading home or browsing all <strong>LGTM</strong>{' '}
+          meanings instead.
         </p>
 
         <div class="not-found-actions">
-          <a href="/" class="btn btn-primary">Back to home</a>
-          <a href="/browse" class="btn btn-ghost">Browse all entries</a>
+          <a href="/" class="btn btn-primary">
+            Back to home
+          </a>
+          <a href="/browse" class="btn btn-ghost">
+            Browse all entries
+          </a>
         </div>
 
         <p class="not-found-footer">
           Found a broken link?{' '}
-          <a href="https://github.com/airscripts/lgtm/issues" target="_blank" rel="noopener noreferrer"
-            >Open an issue on GitHub &rarr;</a
-          >
+          <a href="https://github.com/airscripts/lgtm/issues" target="_blank" rel="noopener noreferrer">
+            Open an issue on GitHub &rarr;
+          </a>
         </p>
       </div>
 
       <!-- Do not indent this block of code. -->
       <div class="not-found-code" aria-hidden="true">
-        <pre
-          class="code-block"><code><span class="code-comment">// src/pages/404.astro</span>
+        <pre class="code-block"><code><span class="code-comment">// src/pages/404.astro</span>
 <span class="code-kw">throw new</span> <span class="code-cls">Error</span><span class="code-punc">(</span>
   <span class="code-str">"404: page not found"</span>
 <span class="code-punc">);</span>

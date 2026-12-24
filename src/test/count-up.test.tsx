@@ -22,7 +22,7 @@ describe('count up', () => {
 
     vi.stubGlobal(
       'IntersectionObserver',
-      vi.fn((cb: ObserverCallback) => {
+      vi.fn(function (cb: ObserverCallback) {
         observerCallback = cb;
         return { observe: observeSpy, disconnect: disconnectSpy };
       }),

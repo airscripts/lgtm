@@ -1,15 +1,5 @@
 export type MascotContext =
-  | 'idle'
-  | 'hover'
-  | 'click'
-  | 'rare'
-  | 'epic'
-  | 'common'
-  | 'browse'
-  | 'random'
-  | '404'
-  | 'legendary'
-  | 'greeting';
+  'idle' | 'hover' | 'click' | 'rare' | 'epic' | 'common' | 'browse' | 'random' | '404' | 'legendary' | 'greeting';
 
 export const MASCOT_LINES: Record<MascotContext, string[]> = {
   greeting: [
