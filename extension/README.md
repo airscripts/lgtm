@@ -20,7 +20,7 @@ To try it:
 ## What Differs Between The Browsers
 
 - **Firefox** needs an ID of its own and a statement about data in the manifest (`browser_specific_settings`). Chrome does not read this part. The statement exists since Firefox 140, which is therefore the oldest version.
-- **Firefox** shows the access to `github.com` when somebody installs the extension, and lets them take it back later. The button is then gone.
+- **Firefox** shows the access to `github.com` when somebody installs the extension, and lets them take it back later. The button is then gone from every page that is loaded after that.
 - **Chrome** wants its icons as PNG files.
 - **Chrome** calls the interface `chrome`, and only newer versions know `browser` as well. The code takes the one that is there.
 - **Edge** takes the package of Chrome as it is.

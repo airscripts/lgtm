@@ -12,17 +12,22 @@ function textFor(entry) {
   return `**LGTM: [${escapeMarkdown(entry.meaning)}](${SITE}/lgtm/${entry.id})**`;
 }
 
+function isQuoted(text, start) {
+  const lineStart = text.lastIndexOf('\n', start) + 1;
+  return text.slice(lineStart, start).trimStart().startsWith('>');
+}
+
 // The last meaning that is still as it was put in. One in a quote belongs to somebody else.
 function findMeaning(text) {
   let found;
 
   for (const entry of ENTRIES) {
-    const start = text.lastIndexOf(textFor(entry));
-    const line = text.slice(text.lastIndexOf('\n', start) + 1, start);
+    const written = textFor(entry);
+    let start = text.lastIndexOf(written);
 
-    if (start >= 0 && !line.trimStart().startsWith('>') && start >= (found?.start ?? 0)) {
-      found = { entry, start, end: start + textFor(entry).length };
-    }
+    while (start > 0 && isQuoted(text, start)) start = text.lastIndexOf(written, start - 1);
+
+    if (start >= (found?.start ?? 0)) found = { entry, start, end: start + written.length };
   }
 
   return found;
@@ -54,7 +59,7 @@ async function loadChoice() {
   }
 }
 
-async function putMeaning(field, button, status) {
+async function putMeaning(field, button, status, isByKey) {
   const choice = await loadChoice();
   if (!field.isConnected || field.disabled || field.readOnly) return;
 
@@ -64,8 +69,8 @@ async function putMeaning(field, button, status) {
   if (old) type(field, old.start, old.end, textFor(entry));
   else type(field, field.value.length, field.value.length, gapAfter(field.value) + textFor(entry));
 
-  // The next press of a key gives another one.
-  button.focus();
+  // The next press of a key gives another one. After the mouse, somebody types on in the field.
+  if (isByKey) button.focus();
   status.textContent = `LGTM: ${entry.meaning}`;
 }
 
@@ -79,14 +84,26 @@ function makeBar(field) {
   button.textContent = 'Random LGTM Meaning';
   status.setAttribute('role', 'status');
 
-  button.addEventListener('click', () => putMeaning(field, button, status));
+  // Only a click of the mouse has a count.
+  button.addEventListener('click', (event) => putMeaning(field, button, status, event.detail === 0));
   bar.append(button, status);
 
   return bar;
 }
 
+// A page that GitHub brings back, or an older version of this extension, leaves bars without a use.
+function removeOldBars() {
+  const own = new Set(bars.values());
+
+  for (const bar of document.querySelectorAll('.lgtm-meanings')) {
+    if (!own.has(bar)) bar.remove();
+  }
+}
+
 function update() {
   isWaiting = false;
+  removeOldBars();
+
   const fields = isPullRequest(location.pathname) ? findFields(document) : [];
 
   for (const [field, bar] of bars) {

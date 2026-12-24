@@ -123,6 +123,23 @@ describe('button on a pull request', () => {
     await settle(150);
     expect(buttonsIn(page)).toHaveLength(0);
   });
+
+  test('should replace a button that nothing listens to any more', async () => {
+    const { page, window } = open(readPage('conversation'));
+
+    // GitHub shows a copy of the page on the way back, and an update leaves the old button behind.
+    page.body.replaceWith(page.body.cloneNode(true));
+    await settle(150);
+    expect(buttonsIn(page)).toHaveLength(1);
+
+    await press(page);
+    expect(idsIn(page.querySelector<HTMLTextAreaElement>('#new_comment_field')!.value)).toHaveLength(1);
+
+    window.history.pushState({}, '', '/owner/name/issues/7');
+    page.body.replaceWith(page.body.cloneNode(true));
+    await settle(150);
+    expect(buttonsIn(page)).toHaveLength(0);
+  });
 });
 
 describe('text of the button', () => {
@@ -167,6 +184,27 @@ describe('text of the button', () => {
 
     await press(page);
     expect(field.value.startsWith(`${written}\n\n**LGTM: [`)).toBe(true);
+  });
+
+  test('should replace its own meaning when the same one is quoted below', async () => {
+    const line = commentFor(getAllEntries()[0]!).split('\n\n')[1]!;
+    const { page, field } = openField(`${line}\n\n> ${line}`);
+    await press(page);
+
+    expect(field.value.endsWith(`\n\n> ${line}`)).toBe(true);
+    expect(field.value.startsWith(line)).toBe(false);
+    expect(idsIn(field.value)).toHaveLength(2);
+  });
+
+  test('should let somebody type on after a click of the mouse', async () => {
+    const { page, window, field } = openField('');
+    const { MouseEvent } = window as unknown as typeof globalThis;
+
+    buttonsIn(page)[0]!.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    await settle();
+
+    expect(page.activeElement).toBe(field);
+    expect(field.selectionStart).toBe(field.value.length);
   });
 
   test('should tell the page and the reader, and submit nothing', async () => {
