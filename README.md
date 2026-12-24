@@ -55,6 +55,18 @@ jobs:
 
 ---
 
+## Browser Extension
+
+An extension for Chrome, Edge, and Firefox puts a random meaning into your review on GitHub with one click. It asks for access to `github.com` only, and it collects nothing.
+
+```sh
+pnpm build:extension   # Build the package to ./extension/dist
+```
+
+How to try it, what it can access, and how to publish it is in [`extension/README.md`](extension/README.md).
+
+---
+
 ## Installation
 
 Requires Node.js >= 24 and pnpm >= 10.

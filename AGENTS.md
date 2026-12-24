@@ -10,6 +10,9 @@ LGTM is a fully static Astro site that catalogs alternate meanings for the acron
 lgtm/
   action.yml                  # the review action, as GitHub reads it
   action/                     # its code: plain JavaScript without dependencies or a build
+  extension/                  # the browser extension
+    src/                      # its files, which go into the package as they are
+    build.js                  # makes the package, with the data in it
   data/
     lgtm.json                 # canonical content source
   public/
@@ -58,6 +61,7 @@ lgtm/
 - Put build-time data access and pure helpers in `src/lib/`.
 - Put shared test factories and setup in `src/test/`.
 - Keep `action/` free of dependencies: GitHub runs it as it is in the repository. It never fails a review; only a wrong input is an error.
+- Keep `extension/src/` free of dependencies and of code that a tool writes: its files are classic scripts that share one scope, in the order of the manifest. It asks for `github.com` and `storage` only, and sends nothing. What it knows about GitHub's pages stays in `page.js`, tested against `src/test/pages/`.
 - Keep the repo root limited to project config, lockfiles, and top-level docs.
 - Do not add alternate data sources; `data/lgtm.json` remains the canonical content store.
 
@@ -67,6 +71,7 @@ lgtm/
 - Start local development with `pnpm dev`.
 - Build the static site with `pnpm build`.
 - Preview the production build with `pnpm preview`.
+- Build the package of the browser extension with `pnpm build:extension`.
 - Run the full test suite with `pnpm test`.
 - Run tests in watch mode with `pnpm test:watch`.
 - Run coverage with `pnpm coverage`.

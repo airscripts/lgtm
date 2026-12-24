@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - A GitHub Action that comments a random meaning when somebody approves a pull request.
+- A browser extension for Chrome, Edge, and Firefox that puts a random meaning into a review.
 - A skill that lets an agent look up meanings.
 - The Beelzebub category with thirteen meanings, and two new ones for Gayjin Mateo and Meijin.
 
