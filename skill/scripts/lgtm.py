@@ -1,64 +1,169 @@
 #!/usr/bin/env python3
 """LGTM - Fetch and display random alternative meanings from lgtm.airscript.it"""
 
+import argparse
 import json
+import os
 import random
 import sys
-import argparse
+import time
+import unicodedata
 import urllib.request
-import os
 from pathlib import Path
 
 DATA_URL = "https://raw.githubusercontent.com/airscripts/lgtm/main/data/lgtm.json"
 CACHE_FILE = Path.home() / ".cache" / "openclaw" / "lgtm" / "entries.json"
-RARITY_WEIGHTS = {"common": 0.55, "rare": 0.27, "epic": 0.14, "legendary": 0.05}
+CACHE_MAX_AGE_SECONDS = 24 * 60 * 60
+MAX_DOWNLOAD_BYTES = 5 * 1024 * 1024
+
+# The same weights as the site (src/lib/lgtm.ts): each entry weighs as much as its rarity.
+RARITY_WEIGHTS = {"common": 60, "rare": 30, "epic": 15, "legendary": 5}
+DEFAULT_RARITY = "common"
 
 
-def ensure_cache_dir():
+def clean(value):
+    """Drop control and format characters, so fetched text cannot drive the terminal."""
+    text = str(value)
+
+    return "".join(ch for ch in text if not unicodedata.category(ch).startswith("C"))
+
+
+def only_entries(data):
+    """Keep the usable entries of a decoded dataset, or return None when it has none."""
+    if not isinstance(data, list):
+        return None
+
+    entries = [e for e in data if isinstance(e, dict) and "id" in e and "meaning" in e]
+
+    return entries or None
+
+
+def write_cache(entries):
     CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    # Written beside the cache and then renamed, so a failed write never leaves half a file.
+    partial = CACHE_FILE.with_suffix(".tmp")
+
+    with open(partial, "w", encoding="utf-8") as f:
+        json.dump(entries, f, indent=2)
+
+    os.replace(partial, CACHE_FILE)
 
 
 def fetch_data():
-    """Fetch LGTM data from GitHub."""
+    """Fetch LGTM data from GitHub and cache it."""
     try:
         req = urllib.request.Request(DATA_URL, headers={"User-Agent": "OpenClaw-LGTM/2.0"})
+
         with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            ensure_cache_dir()
-            with open(CACHE_FILE, "w") as f:
-                json.dump(data, f, indent=2)
-            return data
+            body = resp.read(MAX_DOWNLOAD_BYTES + 1)
+
+        if len(body) > MAX_DOWNLOAD_BYTES:
+            raise ValueError("the dataset is larger than expected")
+
+        entries = only_entries(json.loads(body.decode("utf-8")))
+
+        if entries is None:
+            raise ValueError("the dataset holds no entries")
+
+        write_cache(entries)
+        return entries
     except Exception as e:
-        print(f"Error fetching data: {e}", file=sys.stderr)
+        print(f"Error fetching data: {clean(e)}", file=sys.stderr)
         return None
 
 
+def read_cache():
+    try:
+        with open(CACHE_FILE, encoding="utf-8") as f:
+            return only_entries(json.load(f))
+    except Exception:
+        return None
+
+
+def is_cache_fresh():
+    try:
+        age = time.time() - CACHE_FILE.stat().st_mtime
+    except OSError:
+        return False
+
+    return 0 <= age < CACHE_MAX_AGE_SECONDS
+
+
 def load_data():
-    """Load data from cache or fetch fresh."""
-    if CACHE_FILE.exists():
-        try:
-            with open(CACHE_FILE) as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return fetch_data()
+    """Load data from a fresh cache, else fetch, else fall back to an expired cache."""
+    cached = read_cache()
+
+    if cached and is_cache_fresh():
+        return cached
+
+    fetched = fetch_data()
+
+    if fetched:
+        return fetched
+
+    if cached:
+        print("Using the expired cache.", file=sys.stderr)
+
+    return cached
+
+
+def rarity_of(entry):
+    rarity = entry.get("rarity")
+
+    return rarity if rarity in RARITY_WEIGHTS else DEFAULT_RARITY
 
 
 def weighted_random(entries):
     """Select random entry weighted by rarity."""
-    weights = [RARITY_WEIGHTS.get(e["rarity"], 0.1) for e in entries]
+    weights = [RARITY_WEIGHTS[rarity_of(e)] for e in entries]
+
     return random.choices(entries, weights=weights, k=1)[0]
+
+
+def rarity_odds(entries):
+    """Chance in percent of drawing each rarity from these entries."""
+    shares = {rarity: 0 for rarity in RARITY_WEIGHTS}
+
+    for entry in entries:
+        rarity = rarity_of(entry)
+        shares[rarity] += RARITY_WEIGHTS[rarity]
+
+    total = sum(shares.values())
+
+    return {rarity: 100 * share / total for rarity, share in shares.items()}
 
 
 def format_entry(entry):
     """Format entry for display."""
-    rarity = entry["rarity"].upper()
-    tags = ", ".join(entry.get("tags", []))
-    return f"""LGTM #{entry['id']} [{rarity}]
-"{entry['meaning']}"
-Category: {entry['category']}
-Description: {entry['description']}
-Tags: {tags}"""
+    tags = entry.get("tags")
+    tag_list = ", ".join(clean(tag) for tag in tags) if isinstance(tags, list) else ""
+
+    lines = [
+        f"LGTM #{clean(entry.get('id', '?'))} [{clean(entry.get('rarity', 'unknown')).upper()}]",
+        f"\"{clean(entry.get('meaning', ''))}\"",
+        f"Category: {clean(entry.get('category', 'unknown'))}",
+        f"Description: {clean(entry.get('description', ''))}",
+        f"Tags: {tag_list}",
+    ]
+
+    return "\n".join(lines)
+
+
+def print_categories(data):
+    counts = {}
+
+    for entry in data:
+        category = clean(entry.get("category", "unknown"))
+        counts[category] = counts.get(category, 0) + 1
+
+    for category, count in sorted(counts.items()):
+        print(f"  {category}: {count} entries")
+
+
+def print_rarities(data):
+    for rarity, percent in rarity_odds(data).items():
+        print(f"  {rarity}: {percent:.1f}% (weight {RARITY_WEIGHTS[rarity]} per entry)")
 
 
 def main():
@@ -86,53 +191,51 @@ def main():
 
     if args.command == "fetch":
         data = fetch_data()
-        if data:
-            print(f"Cached {len(data)} entries")
-        return
 
-    if args.command == "list":
-        if args.type == "categories":
-            data = load_data()
-            if data:
-                cats = {}
-                for e in data:
-                    cats[e["category"]] = cats.get(e["category"], 0) + 1
-                for cat, count in sorted(cats.items()):
-                    print(f"  {cat}: {count} entries")
-        elif args.type == "rarities":
-            for rarity, weight in RARITY_WEIGHTS.items():
-                pct = int(weight * 100)
-                print(f"  {rarity}: {pct}%")
+        if not data:
+            sys.exit(1)
+
+        print(f"Cached {len(data)} entries")
         return
 
     data = load_data()
+
     if not data:
         print("Failed to load data. Run 'fetch' first.", file=sys.stderr)
         sys.exit(1)
 
-    if args.command == "get":
-        entry = next((e for e in data if e["id"] == args.id), None)
-        if entry:
-            print(format_entry(entry))
+    if args.command == "list":
+        if args.type == "categories":
+            print_categories(data)
         else:
+            print_rarities(data)
+
+    elif args.command == "get":
+        entry = next((e for e in data if e.get("id") == args.id), None)
+
+        if not entry:
             print(f"Entry #{args.id} not found", file=sys.stderr)
             sys.exit(1)
 
+        print(format_entry(entry))
+
     elif args.command == "random":
         filtered = data
+
         if args.category:
-            filtered = [e for e in data if e["category"] == args.category.lower()]
+            filtered = [e for e in filtered if e.get("category") == args.category.lower()]
+
         if args.rare:
-            filtered = [e for e in filtered if e["rarity"] in ("rare", "epic", "legendary")]
+            filtered = [e for e in filtered if e.get("rarity") in ("rare", "epic", "legendary")]
+
         if args.epic:
-            filtered = [e for e in filtered if e["rarity"] in ("epic", "legendary")]
+            filtered = [e for e in filtered if e.get("rarity") in ("epic", "legendary")]
 
         if not filtered:
             print("No entries match criteria", file=sys.stderr)
             sys.exit(1)
 
-        entry = weighted_random(filtered) if not any([args.category, args.rare, args.epic]) else random.choice(filtered)
-        print(format_entry(entry))
+        print(format_entry(weighted_random(filtered)))
 
 
 if __name__ == "__main__":
