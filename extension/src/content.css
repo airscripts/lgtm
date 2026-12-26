@@ -1,0 +1,46 @@
+/* The names come from GitHub's own styles, so every theme of GitHub applies here too. */
+.lgtm-meanings {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.lgtm-meanings button {
+  flex: none;
+  height: var(--control-small-size, 28px);
+  padding: 0 var(--control-small-paddingInline-normal, 12px);
+  border: 1px solid var(--button-default-borderColor-rest, ButtonBorder);
+  border-radius: var(--borderRadius-medium, 6px);
+  background: var(--button-default-bgColor-rest, ButtonFace);
+  color: var(--button-default-fgColor-rest, ButtonText);
+  font: inherit;
+  font-size: var(--text-body-size-small, 12px);
+  font-weight: var(--base-text-weight-medium, 500);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lgtm-meanings button:hover {
+  background: var(--button-default-bgColor-hover, ButtonFace);
+}
+
+.lgtm-meanings button:active {
+  background: var(--button-default-bgColor-active, ButtonFace);
+}
+
+.lgtm-meanings button:focus-visible {
+  outline: 2px solid var(--fgColor-accent, Highlight);
+  outline-offset: 2px;
+}
+
+/* Only for screen readers: everybody else sees the text in the field. */
+.lgtm-meanings [role='status'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,22 @@
+<!-- The conversation as GitHub's server writes it. -->
+<main>
+  <form class="js-comment-update" action="/owner/name/pull/7">
+    <textarea name="pull_request[body]" aria-label="Edit description">The description</textarea>
+    <button type="submit">Update comment</button>
+  </form>
+
+  <form class="js-new-comment-form" action="/owner/name/pull/7/comment" method="post">
+    <h2>Add a comment</h2>
+
+    <tab-container>
+      <div role="tablist">
+        <button type="button" role="tab" aria-selected="true">Write</button>
+        <button type="button" role="tab">Preview</button>
+      </div>
+
+      <textarea id="new_comment_field" name="comment[body]" placeholder="Add your comment here..."></textarea>
+    </tab-container>
+
+    <button type="submit">Comment</button>
+  </form>
+</main>
