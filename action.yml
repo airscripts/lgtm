@@ -8,7 +8,7 @@ branding:
 
 inputs:
   category:
-    description: Take meanings only from these categories, separated by commas.
+    description: Take meanings only from these categories, separated by commas. Without it, jokes among friends are left out.
 
   rarity:
     description: Take meanings only of these rarities, separated by commas.

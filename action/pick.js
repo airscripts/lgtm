@@ -1,6 +1,10 @@
 // The same weights as on the site; a test keeps them equal.
 export const RARITY_WEIGHTS = { common: 60, rare: 30, epic: 15, legendary: 5 };
 
+// The action speaks on the work of strangers, where a joke among friends, or one about who somebody
+// is, may hurt. Such a meaning is only drawn when the workflow names its category.
+const ONLY_BY_NAME = { categories: ['mateo', 'beelzebub'], meanings: ['Looks Gay To Me'] };
+
 function split(input) {
   return input
     .split(',')
@@ -21,10 +25,16 @@ function only(entries, field, input) {
   return entries.filter((entry) => names.includes(entry[field]));
 }
 
+function isForEverybody({ category, meaning }) {
+  return !ONLY_BY_NAME.categories.includes(category) && !ONLY_BY_NAME.meanings.includes(meaning);
+}
+
 export function choose(entries, { category = '', rarity = '' }) {
   // Both names are checked against all entries, so a typo is never reported as an empty choice.
   const rare = new Set(only(entries, 'rarity', rarity));
-  const chosen = only(entries, 'category', category).filter((entry) => rare.has(entry));
+  const named = only(entries, 'category', category);
+  const allowed = split(category).length > 0 ? named : named.filter(isForEverybody);
+  const chosen = allowed.filter((entry) => rare.has(entry));
 
   if (chosen.length === 0) throw new Error(`No meaning is both in "${category}" and of rarity "${rarity}".`);
 
