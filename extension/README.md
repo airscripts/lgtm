@@ -36,7 +36,7 @@ The content script is loaded on all pages of `github.com`, because GitHub goes f
 
 ## Privacy
 
-LGTM Meanings collects nothing. It sends no data to anybody and makes no requests. All meanings are inside the extension. The category and the rarity that you choose are kept in your browser, and they go when you remove the extension. On a pull request, it reads the comment field when you press its button, only to find the meaning that it put there. The text never leaves the page.
+LGTM collects nothing. It sends no data to anybody and makes no requests. All meanings are inside the extension. The category and the rarity that you choose are kept in your browser, and they go when you remove the extension. On a pull request, it reads the comment field when you press its button, only to find the meaning that it put there. The text never leaves the page.
 
 The link in a comment leads to `lgtm.airscript.it`. It is opened only by somebody who clicks it.
 
