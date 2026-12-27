@@ -1,7 +1,8 @@
-// Everything that this extension knows about the pages of GitHub. They change without notice, so
-// it goes by names, roles, and one ID, and not by classes. What is not found gets no button.
+// Everything that this extension knows about the pages of GitHub, the old ones and the new ones,
+// because people can switch between them. They change without notice, so it goes by names, roles,
+// and one ID, and not by classes. What is not found gets no button.
 const COMMENT_ID = 'new_comment_field';
-const COMMENT_NAME = 'Add a comment';
+const FIELD_NAME = /^add (a|review) comment$/i;
 const REVIEW_BUTTON = /^submit review/i;
 const REVIEW_BOX = '[role="dialog"], dialog, [popover], form';
 const EDITOR = 'fieldset, tab-container';
@@ -10,15 +11,17 @@ function isPullRequest(path) {
   return /^\/[^/]+\/[^/]+\/pull\/\d+(\/|$)/.test(path);
 }
 
-function nameOf(field) {
+// The new page names the group around a field, and not the field.
+function namesOf(field) {
   const ids = field.getAttribute('aria-labelledby')?.split(/\s+/) ?? [];
   const label = ids.map((id) => field.ownerDocument.getElementById(id)?.textContent ?? '').join(' ');
+  const legend = field.closest('fieldset')?.querySelector('legend')?.textContent;
 
-  return (label || field.getAttribute('aria-label') || '').trim();
+  return [label, field.getAttribute('aria-label'), legend].map((name) => name?.trim() ?? '');
 }
 
 function isComment(field) {
-  return field.id === COMMENT_ID || nameOf(field) === COMMENT_NAME;
+  return field.id === COMMENT_ID || namesOf(field).some((name) => FIELD_NAME.test(name));
 }
 
 function isReview(field) {

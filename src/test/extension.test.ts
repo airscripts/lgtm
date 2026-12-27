@@ -72,7 +72,9 @@ describe('button on a pull request', () => {
   test.each([
     ['conversation', '#new_comment_field'],
     ['conversation-app', 'textarea'],
+    ['conversation-new', '[aria-label="Add comment form"] textarea'],
     ['review', '#review'],
+    ['review-new', '[role="dialog"] textarea'],
   ])('should stand below the field of %s and nowhere else', async (name, selector) => {
     const { page } = open(readPage(name));
     const [button, ...others] = buttonsIn(page);
@@ -80,7 +82,7 @@ describe('button on a pull request', () => {
     expect(others).toHaveLength(0);
     expect(button!.type).toBe('button');
     expect(button!.textContent).toBe('Random LGTM Meaning');
-    expect(button!.parentElement!.previousElementSibling!.querySelector(selector)).not.toBeNull();
+    expect(button!.parentElement!.previousElementSibling!.contains(page.querySelector(selector))).toBe(true);
 
     await press(page);
     expect(idsIn(page.querySelector<HTMLTextAreaElement>(selector)!.value)).toHaveLength(1);
