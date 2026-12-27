@@ -176,7 +176,7 @@ describe('picking for the action', () => {
     expect(drawn.length).toBeGreaterThan(200);
     expect(drawn.filter(({ meaning }) => isJoke.test(meaning))).toEqual([]);
 
-    const names = (category: string) => choose(getAllEntries(), { category }).map(({ meaning }) => meaning);
+    const names = (category: string) => choose(getAllEntries(), { category }).map(({ meaning }: { meaning: string }) => meaning);
 
     expect(names('mateo')).toContain('Looks Good To Mateo');
     expect(names('beelzebub')).toContain('Looks Good To Mario');
