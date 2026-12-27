@@ -1,0 +1,36 @@
+<!-- The changed files, with the review dialog open over a comment on a line. -->
+<main>
+  <div>
+    <h4><span>Add a comment on line R7</span></h4>
+
+    <fieldset>
+      <textarea id="line" aria-label="Markdown value" placeholder="Leave a comment"></textarea>
+    </fieldset>
+
+    <button type="button">Start a review</button>
+  </div>
+</main>
+
+<div role="dialog" aria-labelledby="review-title">
+  <h1 id="review-title">Finish your review</h1>
+
+  <fieldset>
+    <div role="tablist">
+      <button type="button" role="tab" aria-selected="true">Write</button>
+      <button type="button" role="tab">Preview</button>
+    </div>
+
+    <span>
+      <textarea id="review" aria-label="Markdown value" placeholder="Leave a comment"></textarea>
+    </span>
+  </fieldset>
+
+  <div role="radiogroup">
+    <label><input type="radio" name="event" value="comment" checked /> Comment</label>
+    <label><input type="radio" name="event" value="approve" /> Approve</label>
+    <label><input type="radio" name="event" value="request_changes" /> Request changes</label>
+  </div>
+
+  <button type="button">Cancel</button>
+  <button type="submit">Submit review</button>
+</div>

@@ -7,12 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-12-26
+## [1.1.0] - 2026-12-27
 
 ### Added
 
 - A GitHub Action that comments a random meaning when somebody approves a pull request.
   Jokes among friends appear only when a workflow names their category.
+- A browser extension for Chrome, Edge, and Firefox that puts a random meaning into a review.
 - The MIT License, so that others may use the code and the meanings.
 - A skill that lets an agent look up meanings.
 - The Beelzebub category with thirteen meanings, and two new ones for Gayjin Mateo and Meijin.
