@@ -170,7 +170,7 @@ describe('picking for the action', () => {
   });
 
   test('should tell jokes among friends only when their category is named', () => {
-    const drawn = choose(getAllEntries(), {});
+    const drawn = [{}, { category: ' , ' }].flatMap((inputs) => choose(getAllEntries(), inputs));
     const isJoke = /\b(gay|gayjin|mateo|mario|gabriele|giovanni)\b/i;
 
     expect(drawn.length).toBeGreaterThan(200);
