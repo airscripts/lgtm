@@ -8,8 +8,20 @@ function escapeMarkdown(text) {
   return text.replace(/[\\`*_{}[\]<>#|~]/g, '\\$&');
 }
 
+// How somebody would say it. Each meaning keeps its sentence, so that it is found again.
+const SENTENCES = [
+  (meaning) => `LGTM! And by that I mean ${meaning}`,
+  (meaning) => `LGTM, as in: ${meaning}`,
+  (meaning) => `LGTM, or as I like to read it: ${meaning}`,
+  (meaning) => `LGTM. Today that stands for ${meaning}`,
+  (meaning) => `LGTM, and yes, that means ${meaning}`,
+];
+
 function textFor(entry) {
-  return `**LGTM: [${escapeMarkdown(entry.meaning)}](${SITE}/lgtm/${entry.id})**`;
+  const say = SENTENCES[entry.id % SENTENCES.length];
+  const end = /[.!?]$/.test(entry.meaning) ? '' : '.';
+
+  return say(`[${escapeMarkdown(entry.meaning)}](${SITE}/lgtm/${entry.id})`) + end;
 }
 
 function isQuoted(text, start) {
@@ -117,7 +129,12 @@ function update() {
     if (bars.has(field)) continue;
 
     const bar = makeBar(field);
-    editorOf(field).after(bar);
+    const row = rowOf(field);
+
+    if (row) row.prepend(bar);
+    else editorOf(field).after(bar);
+
+    bar.classList.toggle('lgtm-meanings-in-row', Boolean(row));
     bars.set(field, bar);
   }
 }

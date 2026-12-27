@@ -1,6 +1,6 @@
 # Browser Extension
 
-A button below the comment field of a pull request on GitHub, and in the review dialog, puts in a random meaning of LGTM with a link to its page. Another click replaces that meaning. What you wrote stays, and nothing is sent until you press GitHub's own button.
+A button at the comment field of a pull request on GitHub, and in the review dialog, puts in a random meaning of LGTM as a short sentence, with a link to its page. Another click replaces that sentence. What you wrote stays, and nothing is sent until you press GitHub's own button.
 
 The small window of the extension chooses a category and a rarity. The odds are the ones of the site.
 

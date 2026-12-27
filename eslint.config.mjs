@@ -56,6 +56,7 @@ export default tseslint.config(
         RARITY_WEIGHTS: 'readonly',
         choose: 'readonly',
         editorOf: 'readonly',
+        rowOf: 'readonly',
         findFields: 'readonly',
         isPullRequest: 'readonly',
         pickAnother: 'readonly',

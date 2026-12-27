@@ -8,7 +8,10 @@
   <div>
     <span class="sr-only" id="status-13">Markdown input: edit mode selected.</span>
     <textarea placeholder="Leave a comment" aria-describedby="status-13"></textarea>
-    <footer><button type="button">Close pull request</button><button type="button">Comment</button></footer>
+    <div data-testid="markdown-editor-footer">
+      <div><button type="button">Paste, drop, or click to add files</button></div>
+      <div id="send"><button type="button">Close pull request</button><span><button type="button">Comment</button></span></div>
+    </div>
   </div>
 </fieldset>
 </form>

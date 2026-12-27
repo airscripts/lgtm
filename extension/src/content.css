@@ -22,6 +22,22 @@
   cursor: pointer;
 }
 
+/* In a row with GitHub's own buttons: on the other side, and as high as they are. */
+.lgtm-meanings-in-row {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: auto;
+}
+
+.lgtm-meanings-in-row button {
+  flex: 0 1 auto;
+  height: var(--control-medium-size, 32px);
+  overflow: hidden;
+  font-size: var(--text-body-size-medium, 14px);
+  text-overflow: ellipsis;
+}
+
 .lgtm-meanings button:hover {
   background: var(--button-default-bgColor-hover, ButtonFace);
 }

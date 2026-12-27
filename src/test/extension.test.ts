@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { runInContext } from 'node:vm';
 import type { Context } from 'node:vm';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { commentFor } from '../../action/comment.js';
 import { pick as pickForAction } from '../../action/pick.js';
 import { packageFiles, zip } from '../../extension/build.js';
 import { getAllEntries, RARITY_WEIGHTS } from '@/lib/lgtm';
@@ -58,6 +57,7 @@ function open(html: string, path = '/owner/name/pull/7', saved: Partial<Choice> 
 }
 
 const buttonsIn = (page: Document) => [...page.querySelectorAll<HTMLButtonElement>('.lgtm-meanings button')];
+const lineFor = (entry: LGTMEntry) => (open('').run('textFor') as (entry: LGTMEntry) => string)(entry);
 const settle = (time = 0) => new Promise((resolve) => setTimeout(resolve, time));
 
 async function press(page: Document) {
@@ -65,14 +65,13 @@ async function press(page: Document) {
   await settle();
 }
 
-const LINE = /\*\*LGTM: \[[^\n]+\]\(https:\/\/lgtm\.airscript\.it\/lgtm\/(\d+)\)\*\*/g;
+const LINE = /LGTM[^\n[]+\[[^\n]+\]\(https:\/\/lgtm\.airscript\.it\/lgtm\/(\d+)\)\.?/g;
 const idsIn = (text: string) => [...text.matchAll(LINE)].map(([, id]) => Number(id));
 
 describe('button on a pull request', () => {
   test.each([
     ['conversation', '#new_comment_field'],
     ['conversation-app', 'textarea'],
-    ['conversation-new', '[aria-label="Add comment form"] textarea'],
     ['review', '#review'],
     ['review-new', '[role="dialog"] textarea'],
   ])('should stand below the field of %s and nowhere else', async (name, selector) => {
@@ -89,6 +88,19 @@ describe('button on a pull request', () => {
 
     const written = [...page.querySelectorAll('textarea')].filter((field) => idsIn(field.value).length > 0);
     expect(written).toHaveLength(1);
+  });
+
+  test('should stand in the row of the new page that sends a comment', async () => {
+    const { page } = open(readPage('conversation-new'));
+    const buttons = buttonsIn(page);
+
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]!.parentElement).toBe(page.querySelector('#send')!.firstElementChild);
+
+    await press(page);
+
+    const written = [...page.querySelectorAll('textarea')].filter((field) => idsIn(field.value).length > 0);
+    expect(written).toEqual([page.querySelector('[aria-label="Add comment form"] textarea')]);
   });
 
   test.each(['/owner/name/issues/7', '/owner/name/pulls', '/pulls', '/owner/pull/7', '/owner/name/pull/new'])(
@@ -154,10 +166,10 @@ describe('text of the button', () => {
   }
 
   test.each([
-    ['', /^\*\*LGTM/],
-    ['Nice work.', /^Nice work\.\n\n\*\*LGTM/],
-    ['Nice work.\n', /^Nice work\.\n\n\*\*LGTM/],
-    ['Nice work.\n\n', /^Nice work\.\n\n\*\*LGTM/],
+    ['', /^LGTM/],
+    ['Nice work.', /^Nice work\.\n\nLGTM/],
+    ['Nice work.\n', /^Nice work\.\n\nLGTM/],
+    ['Nice work.\n\n', /^Nice work\.\n\nLGTM/],
   ])('should come after what is written: %j', async (value, expected) => {
     const { page, field } = openField(value);
     await press(page);
@@ -180,16 +192,16 @@ describe('text of the button', () => {
   });
 
   test('should leave a meaning alone that is quoted or changed', async () => {
-    const line = commentFor(getAllEntries()[0]!).split('\n\n')[1]!;
+    const line = lineFor(getAllEntries()[0]!);
     const written = `> ${line}\n\n${line.replace('Good', 'Great')}`;
     const { page, field } = openField(written);
 
     await press(page);
-    expect(field.value.startsWith(`${written}\n\n**LGTM: [`)).toBe(true);
+    expect(field.value.startsWith(`${written}\n\nLGTM`)).toBe(true);
   });
 
   test('should replace its own meaning when the same one is quoted below', async () => {
-    const line = commentFor(getAllEntries()[0]!).split('\n\n')[1]!;
+    const line = lineFor(getAllEntries()[0]!);
     const { page, field } = openField(`${line}\n\n> ${line}`);
     await press(page);
 
@@ -247,13 +259,20 @@ describe('text of the button', () => {
     expect(idsIn(field.value)).toHaveLength(1);
   });
 
-  test('should write each meaning as the action does', () => {
+  test('should write each meaning as a sentence with a link, and nothing else', () => {
     const { run } = openField('');
     const textFor = run('textFor') as (entry: LGTMEntry) => string;
 
-    for (const entry of [...getAllEntries(), makeEntry({ meaning: 'Let_us [Go] <b>To*</b> `Mars`' })]) {
-      expect(commentFor(entry).split('\n\n')[1]).toBe(textFor(entry));
+    for (const entry of getAllEntries()) {
+      const text = textFor(entry);
+
+      expect(idsIn(text)).toEqual([entry.id]);
+      expect(text).toMatch(/^LGTM[!,.][^*\n]+$/);
+      expect(text.replace(/\]\([^)]+\)/, '')).toMatch(/[^.!?][.!?]$/);
     }
+
+    const odd = textFor(makeEntry({ meaning: 'Let_us [Go] <b>To*</b> `Mars`' }));
+    expect(odd).toContain('[Let\\_us \\[Go\\] \\<b\\>To\\*\\</b\\> \\`Mars\\`](');
   });
 });
 

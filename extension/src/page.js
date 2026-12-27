@@ -3,6 +3,7 @@
 // and one ID, and not by classes. What is not found gets no button.
 const COMMENT_ID = 'new_comment_field';
 const FIELD_NAME = /^add (a|review) comment$/i;
+const SEND_BUTTON = /^comment$/i;
 const REVIEW_BUTTON = /^submit review/i;
 const REVIEW_BOX = '[role="dialog"], dialog, [popover], form';
 const EDITOR = 'fieldset, tab-container';
@@ -35,6 +36,22 @@ function isReview(field) {
 
 function findFields(page) {
   return [...page.querySelectorAll('textarea')].filter((field) => isComment(field) || isReview(field));
+}
+
+// On the new page, the buttons that send a comment are a part of the editor. This is the row with them.
+function rowOf(field) {
+  const editor = field.closest('fieldset');
+  const buttons = [...(editor?.querySelectorAll('button') ?? [])];
+  const send = buttons.find((button) => SEND_BUTTON.test(button.textContent.trim()));
+
+  let row = send?.parentElement;
+
+  while (row && row.querySelectorAll('button').length < 2 && row.parentElement !== editor) {
+    if (row.parentElement.contains(field)) break;
+    row = row.parentElement;
+  }
+
+  return row && row !== editor && !row.contains(field) ? row : undefined;
 }
 
 // The editor with its toolbar, so that the button comes below it and not into it.
