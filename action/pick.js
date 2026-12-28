@@ -1,9 +1,12 @@
 // The same weights as on the site; a test keeps them equal.
 export const RARITY_WEIGHTS = { common: 60, rare: 30, epic: 15, legendary: 5 };
 
-// The action speaks on the work of strangers, where a joke among friends, or one about who somebody
-// is, may hurt. Such a meaning is only drawn when the workflow names its category.
-const ONLY_BY_NAME = { categories: ['mateo', 'beelzebub'], meanings: ['Looks Gay To Me'] };
+// The action speaks on the work of strangers. A joke among friends says nothing to them, and one about
+// who somebody is may hurt. Such a meaning is only drawn when the workflow names its category.
+const ONLY_BY_NAME = {
+  categories: ['mateo', 'beelzebub', 'meijin'],
+  meanings: ['Looks Gay To Me', 'Looks Goffredo To Me'],
+};
 
 function split(input) {
   return input
