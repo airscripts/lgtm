@@ -2,8 +2,10 @@
 
 ## Supported Versions
 
-LGTM is a static site that deploys from the `main` branch. Only the version that is live at
-<https://lgtm.airscript.it> is supported, and fixes land on `main`.
+- **The site** deploys from the `main` branch. Only the version that is live at
+  <https://lgtm.airscript.it> is supported.
+- **The GitHub Action** gets fixes in its latest release only. Its version in a workflow stays what
+  it is until somebody raises it.
 
 ## Reporting A Vulnerability
 

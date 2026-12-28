@@ -49,6 +49,7 @@ jobs:
 | `rarity`   | Only these rarities, separated by commas: `common`, `rare`, `epic`, `legendary` |
 | `token`    | The token that writes the comment, by default the one of the workflow           |
 
+- Without a `category` it leaves out `mateo`, `beelzebub`, `meijin`, and two of `funny`: "Looks Gay To Me" and "Looks Goffredo To Me". They are jokes among friends, and appear only when you name their category.
 - It sends nothing anywhere but to GitHub, and it needs no checkout.
 - On a pull request from a fork, GitHub normally gives the workflow a token that can only read. The meaning is then in the summary of the run.
 - A meaning that cannot be written is a warning. Only a wrong input fails the run.
@@ -123,8 +124,8 @@ Test files live in `src/test/` and cover:
 
 - `lgtm.test.ts` — data loader functions and constants
 - `random.test.ts` — weighted random selection logic
-- `ThemeSwitcher.test.tsx` — 3-state cycle, localStorage persistence, aria labels
-- `LegendaryEffect.test.tsx` — particle component rendering and accessibility attributes
+- `theme-switcher.test.tsx` — 3-state cycle, localStorage persistence, aria labels
+- `legendary-effect.test.tsx` — particle component rendering and accessibility attributes
 
 ---
 

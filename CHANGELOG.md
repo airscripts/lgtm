@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
 ### Added
 
 - A GitHub Action that comments a random meaning when somebody approves a pull request.
+  Jokes among friends appear only when a workflow names their category.
 - A browser extension for Chrome, Edge, and Firefox that puts a random meaning into a review.
 - The MIT License, so that others may use the code and the meanings.
 - A skill that lets an agent look up meanings.
@@ -48,5 +51,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The catalog with random, browse, category, rarity, and settings pages, and a permanent address
   for each meaning.
 
-[Unreleased]: https://github.com/airscripts/lgtm/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/airscripts/lgtm/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/airscripts/lgtm/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/airscripts/lgtm/releases/tag/1.0.0

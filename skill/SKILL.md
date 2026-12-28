@@ -1,6 +1,6 @@
 ---
 name: lgtm-openclaw
-version: "1.0.0"
+version: "1.1.0"
 description: >
   Generate random alternative meanings for LGTM from the command line.
   Fetch entries from the official lgtm.airscript.it dataset with weighted rarity selection.

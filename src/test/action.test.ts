@@ -169,6 +169,23 @@ describe('picking for the action', () => {
     expect(pick(entries, () => 0.999999).id).toBe(2);
   });
 
+  test('should tell jokes among friends only when their category is named', () => {
+    const drawn = [{}, { category: ' , ' }].flatMap((inputs) => choose(getAllEntries(), inputs));
+    const isJoke = /\b(gay|gayjin|goffredo|mateo|meijin|mario|gabriele|giovanni)\b/i;
+
+    expect(drawn.length).toBeGreaterThan(200);
+    expect(drawn.filter(({ meaning }) => isJoke.test(meaning))).toEqual([]);
+
+    const names = (category: string) =>
+      choose(getAllEntries(), { category }).map(({ meaning }: { meaning: string }) => meaning);
+
+    expect(names('mateo')).toContain('Looks Good To Mateo');
+    expect(names('beelzebub')).toContain('Looks Good To Mario');
+    expect(names('funny')).toContain('Looks Gay To Me');
+    expect(names('funny')).toContain('Looks Goffredo To Me');
+    expect(names('meijin')).toContain('Looks Good to Meijin');
+  });
+
   test('should say when a category has nothing of a rarity', () => {
     const entries = [
       makeEntry({ category: 'nerd', rarity: 'common' }),
